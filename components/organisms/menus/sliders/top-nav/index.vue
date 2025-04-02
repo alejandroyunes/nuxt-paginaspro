@@ -116,9 +116,9 @@ const socialLinks = [
 
       <div class="top-nav-contact">
 
-        <p class="contact-tel"><a href="tel:+41787746337">+57 304 665 9898</a></p>
+        <p class="contact-tel"><a href="tel:+41787746337">+57 314 773 0514</a></p>
         <p class="contact-email">
-          <a href="mailto:alejandroyunes@outlook.com">alejandroyunes@outlook.com</a>
+          <a href="mailto:j-deiby@hotmail.com">j-deiby@hotmail.com</a>
         </p>
 
         <ul class="social-links">

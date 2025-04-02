@@ -1,8 +1,8 @@
 <script setup lang="ts">
-import './article.scss'
-import ClockSvg from '@/components/icons/ClockSvg.vue'
-import Tools from '@/components/atoms/tools/index.vue'
 import Share from '@/components/atoms/share/index.vue'
+import Tools from '@/components/atoms/tools/index.vue'
+import ClockSvg from '@/components/icons/ClockSvg.vue'
+import './article.scss'
 
 type StepType = {
   title?: string
@@ -70,7 +70,7 @@ useSeoMeta({
           />
         </div>
 
-        <p class="author-name">Alejandro Cano</p>
+        <p class="author-name">Juan David Ramirez Londoño</p>
 
       </div>
 

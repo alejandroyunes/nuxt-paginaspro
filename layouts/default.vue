@@ -32,6 +32,17 @@ useHead({
   ],
 })
 
+useSchemaOrg([
+  defineWebSite({
+    name: 'Paginas Profesionales',
+    url: 'https://paginaspro.co',
+  }),
+  defineOrganization({
+    name: 'Paginas Profesionales',
+    url: 'https://paginaspro.co',
+  }),
+])
+
 </script>
 
 <template>

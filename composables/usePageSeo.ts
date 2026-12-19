@@ -1,4 +1,4 @@
-const siteUrl = 'https://paginasprofesionales.co'
+const siteUrl = 'https://paginaspro.co'
 
 type PageSeoOptions = {
   title: string

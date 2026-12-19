@@ -42,7 +42,7 @@ useSeoMeta({
   ogTitle: `${data.title}`,
   ogDescription: `${data.meta}`,
   ogImage: `${data.image}`,
-  ogUrl: `https://paginasprofesionales.co/blog/${data.slug}`,
+  ogUrl: `https://paginaspro.co/blog/${data.slug}`,
   ogLocale: 'es_CO',
   twitterTitle: `${data.title}`,
   twitterDescription: `${data.meta}`,

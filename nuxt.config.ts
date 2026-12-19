@@ -10,7 +10,7 @@ export default defineNuxtConfig({
     },
   },
   site: {
-    url: 'https://paginasprofesionales.co',
+    url: 'https://paginaspro.co',
     name: 'Paginas Profesionales',
   },
   modules: [    

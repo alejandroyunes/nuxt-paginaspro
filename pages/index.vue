@@ -9,8 +9,8 @@ import ProSvg from '~/components/icons/ProSvg.vue'
 import PromoSvg from '~/components/icons/PromoSvg.vue'
 
 usePageSeo({
-  title: 'Servicio Web Profesional en Colombia',
-  description: 'Ofrecemos hosting gratis el primer año con un diseño web único.',
+  title: 'Diseño web profesional para hacer crecer tu negocio',
+  description: 'Sitios web personalizados, rápidos y optimizados para convertir visitas en clientes reales.',
   path: '/',
   image: '/meta/inicio-web-profesional.webp',
 })

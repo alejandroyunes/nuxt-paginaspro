@@ -8,19 +8,11 @@ import PremiumSvg from '~/components/icons/PremiumSvg.vue'
 import ProSvg from '~/components/icons/ProSvg.vue'
 import PromoSvg from '~/components/icons/PromoSvg.vue'
 
-useSeoMeta({
+usePageSeo({
   title: 'Diseño Web Profesional en Colombia',
   description: 'Paginas Web Profesionales desde $599.999, líderes en diseño web en Colombia.',
-  ogSiteName: 'Paginas Profesionales',
-  ogTitle: 'Diseño Web Profesional en Colombia',
-  ogDescription: 'Paginas Web Profesionales desde $599.999, líderes en diseño web en Colombia.',
-  ogImage: '/meta/diseno-web-profesional.webp',
-  ogUrl: 'https://paginasprofesionales.co/diseno-web',
-  ogLocale: 'es_CO',
-  twitterTitle: 'Diseño Web Profesional en Colombia',
-  twitterDescription: 'Paginas Web Profesionales desde $599.999, líderes en diseño web en Colombia.',
-  twitterImage: '/meta/diseno-web-profesional.webp',
-  twitterCard: 'summary_large_image',
+  path: '/diseno-web',
+  image: '/meta/diseno-web-profesional.webp',
 })
 
 const isModalOpen = ref(false)

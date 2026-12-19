@@ -18,19 +18,10 @@ import PromoSvg from '~/components/icons/PromoSvg.vue'
 import PremiumSvg from '~/components/icons/PremiumSvg.vue'
 import ProSvg from '~/components/icons/ProSvg.vue'
 
-useSeoMeta({
+usePageSeo({
   title: 'Planes de Marketing en Redes Sociales',
   description: 'Descubre las estrategias más efectivas de marketing en redes sociales para aumentar tu visibilidad y alcanzar a tu audiencia objetivo.',
-  ogSiteName: 'Paginas Profesionales',
-  ogTitle: 'Planes de Marketing en Redes Sociales',
-  ogDescription: 'Descubre las estrategias más efectivas de marketing en redes sociales para aumentar tu visibilidad y alcanzar a tu audiencia objetivo.',
-  ogImage: '/meta/default.webp',
-  ogUrl: 'https://paginasprofesionales.co/marketing-en-redes-sociales',
-  ogLocale: 'es_CO',
-  twitterTitle: 'Planes de Marketing en Redes Sociales',
-  twitterDescription: 'Descubre las estrategias más efectivas de marketing en redes sociales para aumentar tu visibilidad y alcanzar a tu audiencia objetivo. ',
-  twitterImage: '/meta/default.webp',
-  twitterCard: 'summary_large_image',
+  path: '/marketing-en-redes-sociales',
 })
 
 const iconCards = [

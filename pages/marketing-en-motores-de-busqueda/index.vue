@@ -17,19 +17,10 @@ import PremiumSvg from '~/components/icons/PremiumSvg.vue'
 import ProSvg from '~/components/icons/ProSvg.vue'
 import DevelopSvg from '~/components/icons/DevelopSvg.vue'
 
-useSeoMeta({
+usePageSeo({
   title: 'Impulsa tu Visibilidad Online con Estrategias SEO Efectivas',
   description: 'Destaca en los resultados de búsqueda con nuestros servicios de optimización SEO en Colombia. Mejoramos tu visibilidad online, incrementamos el tráfico orgánico y ayudamos a tu negocio a alcanzar su audiencia objetivo.',
-  ogSiteName: 'Paginas Profesionales',
-  ogTitle: 'Impulsa tu Visibilidad Online con Estrategias SEO Efectivas',
-  ogDescription: 'Destaca en los resultados de búsqueda con nuestros servicios de optimización SEO en Colombia. Mejoramos tu visibilidad online, incrementamos el tráfico orgánico y ayudamos a tu negocio a alcanzar su audiencia objetivo.',
-  ogImage: '/meta/default.webp',
-  ogUrl: 'https://paginasprofesionales.co/marketing-en-motores-de-busqueda',
-  ogLocale: 'es_CO',
-  twitterTitle: 'Impulsa tu Visibilidad Online con Estrategias SEO Efectivas',
-  twitterDescription: 'Potencia tu sitio web con nuestro SEO en Colombia. Aumenta la visibilidad local y general, atrae tráfico dirigido y optimiza el rendimiento de tu negocio online.',
-  twitterImage: '/meta/default.webp',
-  twitterCard: 'summary_large_image',
+  path: '/marketing-en-motores-de-busqueda',
 })
 
 const iconCards = [

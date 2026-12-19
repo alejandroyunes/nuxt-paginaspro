@@ -5,18 +5,11 @@ import Billboard3 from '~/components/organisms/billboards/billboard-3/index.vue'
 import Billboard4 from '~/components/organisms/billboards/billboard-4/index.vue'
 import Billboard5 from '~/components/organisms/billboards/billboard-5/index.vue'
 
-useSeoMeta({
+usePageSeo({
   title: 'Diseño Gráfico Profesional en Colombia',
   description: 'Transforma tu identidad corporativa con nuestro diseño gráfico profesional. Creamos logotipos y materiales publicitarios que comunican eficazmente tus ofertas y destacan entre la competencia.',
-  ogTitle: 'Diseño Gráfico Profesional en Colombia',
-  ogDescription: 'Transforma tu identidad corporativa con nuestro diseño gráfico profesional. Creamos logotipos y materiales publicitarios que comunican eficazmente tus ofertas y destacan entre la competencia.',
-  ogImage: '/meta/diseno-grafico-profesional.webp',
-  ogUrl: 'https://paginasprofesionales.co/diseno-grafico',
-  ogLocale: 'es_CO',
-  twitterTitle: 'Diseño Gráfico Profesional en Colombia',
-  twitterDescription: 'Transforma tu identidad corporativa con nuestro diseño gráfico profesional. Creamos logotipos y materiales publicitarios que comunican eficazmente tus ofertas y destacan entre la competencia.',
-  twitterImage: '/meta/diseno-grafico-profesional.webp',
-  twitterCard: 'summary_large_image',
+  path: '/diseno-grafico',
+  image: '/meta/diseno-grafico-profesional.webp',
 })
 
 const services = [

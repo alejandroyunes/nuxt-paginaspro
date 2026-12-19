@@ -2,13 +2,23 @@ import { defineNuxtConfig } from "nuxt/config"
 
 export default defineNuxtConfig({
   devtools: { enabled: false },
-  css: ["~/assets/main.scss"],
+  experimental: {
+    defaults: {
+      nuxtLink: {
+        prefetch: false,
+      },
+    },
+  },
+  site: {
+    url: 'https://paginasprofesionales.co',
+    name: 'Paginas Profesionales',
+  },
   modules: [    
   '@formkit/nuxt',
   '@pinia/nuxt',
   '@nuxtjs/seo',
+  '@nuxtjs/sitemap',
   '@nuxt/image',
-  '@zadigetvoltaire/nuxt-gtm'
 ],
 app: {
   head: {
@@ -35,17 +45,15 @@ image: {
     xl: 1280,
   },
 },
-gtm: {
-  id: 'GTM-53GHMHBC',
-  defer: false,
-  compatibility: false,
-  enabled: true,
-  debug: false,
-  loadScript: true,
-  enableRouterSync: true,
-  ignoredViews: ['homepage'],
-  trackOnNextTick: false,
-  devtools: false,
-  },  
+runtimeConfig: {
+  public: {
+    gtm: {
+      id: process.env.NUXT_PUBLIC_GTM_ID || 'GTM-53GHMHBC',
+      enableRouterSync: true,
+      ignoredViews: ['homepage'],
+      trackOnNextTick: false,
+    },
+  },
+},
   compatibilityDate: "2024-07-11",
 })

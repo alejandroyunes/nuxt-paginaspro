@@ -8,19 +8,10 @@ import carreraImg from '/images/blog/blog-3.webp'
 import htmlImg from '/images/blog/blog-4.webp'
 import linuxImg from '/images/blog/blog-5.webp'
 
-useSeoMeta({
+usePageSeo({
   title: 'Blog | Noticias, Análisis y Tendencias Sobre Tecnología y Desarrollo Web',
   description: 'Mantente al día con las últimas noticias sobre innovaciones en tecnología y desarrollo web.',
-  ogSiteName: 'Paginas Profesionales',
-  ogTitle: 'Blog | Noticias, Análisis y Tendencias Sobre Tecnología y Desarrollo Web',
-  ogDescription: 'Mantente al día con las últimas noticias sobre innovaciones en tecnología y desarrollo web.',
-  ogImage: '/meta/default.webp',
-  ogUrl: 'https://paginasprofesionales.co/blog',
-  ogLocale: 'es_CO',
-  twitterTitle: 'Blog | Noticias, Análisis y Tendencias Sobre Tecnología y Desarrollo Web',
-  twitterDescription: 'Mantente al día con las últimas noticias sobre innovaciones en tecnología y desarrollo web.',
-  twitterImage: '/meta/default.webp',
-  twitterCard: 'summary_large_image',
+  path: '/blog',
 })
 
 

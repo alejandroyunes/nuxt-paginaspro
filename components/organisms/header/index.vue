@@ -16,10 +16,7 @@ const isDarkMode = ref(false)
 
 onMounted(() => {
   const theme = localStorage.getItem('theme')
-
-  if (theme === 'dark') {
-    isDarkMode.value = true
-  }
+  isDarkMode.value = theme === null || theme === 'dark'
 })
 
 const handleTheme = () => {
@@ -40,11 +37,11 @@ const toggleSliderTopNav = () => {
     <div class="container">
       <NuxtLink to="/" class="logo">
         <NuxtPicture
-          src="/logo.png"
+          src="/logo.svg"
           alt="Logo de páginas profesionales"
           densities="x1"
-          sizes="xs:56px md:56px xl:56px"
-          format="png"
+          sizes="xs:146px md:146px xl:146px"
+          format="svg"
         />
       </NuxtLink>
 

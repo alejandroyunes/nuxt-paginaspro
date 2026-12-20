@@ -20,11 +20,11 @@ const socialLinks = [
 
     <NuxtPicture
       class="image"
-      src="/logo.png"
+      src="/logo.svg"
       alt="Logo de páginas profesionales"
       densities="x1"
-      sizes="xs:100px md:100px xl:100px"
-      format="png"
+      sizes="xs:235px md:235px xl:235px"
+      format="svg"
     />
     <h2 class="title">Páginas Profesionales</h2>
 

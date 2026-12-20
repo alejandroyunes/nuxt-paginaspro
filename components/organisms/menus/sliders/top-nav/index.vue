@@ -88,11 +88,11 @@ const socialLinks = [
       <NuxtLink @click="toggle" to="/" class="top-nav-logo">
         <NuxtPicture
           class="image"
-          src="/logo.png"
+          src="/logo.svg"
           alt="Logo de páginas profesionales"
           densities="x1"
-          sizes="xs:48px md:48px xl:48px"
-          format="png"
+          sizes="xs:146px md:146px xl:146px"
+          format="svg"
         />
       </NuxtLink>
 

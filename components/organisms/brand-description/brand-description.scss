@@ -1,34 +1,113 @@
 .brand-description {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background-color: var(--primary);
-  padding: 60px 0;
-  margin-top: 80px;
+  padding: 72px 20px;
+  margin-top: 96px;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  &::before {
+    width: 420px;
+    height: 420px;
+    right: -180px;
+    top: -260px;
+    background: rgba(109, 183, 233, 0.16);
+  }
+
+  &::after {
+    width: 220px;
+    height: 220px;
+    left: -140px;
+    bottom: -140px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
 
   .items {
-    display: flex;
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    align-items: start;
     margin: 0 auto;
     max-width: var(--max-width);
-    padding: 0 20px;
-    gap: 32px;
+    gap: 72px;
     color: var(--white);
 
-    .title {
-      padding-bottom: 1.2rem;
-    }
+    .headline {
+      .title {
+        display: inline-flex;
+        align-items: center;
+        margin-bottom: 20px;
+        color: var(--blue-base);
+        font-size: 0.78rem;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
 
-    .description {
-      font-weight: bold;
+        &::before {
+          content: '';
+          width: 28px;
+          height: 2px;
+          margin-right: 10px;
+          background: var(--secondary);
+        }
+      }
 
-      span {
-        font-weight: bold;
-        color: var(--white);
-        font-size: 1.6rem;
-        text-decoration: underline;
+      .description {
+        max-width: 680px;
+        font-size: clamp(2rem, 4vw, 3.25rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+
+        span {
+          color: var(--blue-soft);
+        }
       }
     }
 
-    @media(max-width: 758px) {
-      flex-direction: column;
+    .content {
+      display: grid;
+      gap: 20px;
+      padding: 4px 0 0 32px;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+
+      p {
+        color: rgba(255, 255, 255, 0.86);
+        font-size: 1.02rem;
+        line-height: 1.75;
+      }
+
+      p:last-child {
+        padding-top: 20px;
+        border-top: 1px solid rgba(255, 255, 255, 0.12);
+      }
+    }
+
+    @media (max-width: 900px) {
+      grid-template-columns: 1fr;
+      gap: 36px;
+
+      .headline .description {
+        max-width: 720px;
+      }
+
+      .content {
+        padding: 24px 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.18);
+      }
+    }
+
+    @media (max-width: 756px) {
+      gap: 28px;
     }
   }
-
 }

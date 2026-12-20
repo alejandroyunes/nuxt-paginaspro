@@ -2,7 +2,9 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background-color: var(--primary);
+  background:
+    radial-gradient(circle at 90% 10%, rgba(109, 183, 233, 0.28), transparent 24rem),
+    linear-gradient(135deg, var(--white-soft) 0%, var(--blue-base) 100%);
   padding: 72px 20px;
   margin-top: 96px;
 
@@ -20,7 +22,7 @@
     height: 420px;
     right: -180px;
     top: -260px;
-    background: rgba(109, 183, 233, 0.16);
+    background: rgba(6, 53, 141, 0.08);
   }
 
   &::after {
@@ -28,7 +30,7 @@
     height: 220px;
     left: -140px;
     bottom: -140px;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(6, 53, 141, 0.12);
   }
 
   .items {
@@ -38,14 +40,14 @@
     margin: 0 auto;
     max-width: var(--max-width);
     gap: 72px;
-    color: var(--white);
+    color: var(--heading);
 
     .headline {
       .title {
         display: inline-flex;
         align-items: center;
         margin-bottom: 20px;
-        color: var(--blue-base);
+        color: var(--primary);
         font-size: 0.78rem;
         font-weight: 700;
         letter-spacing: 0.16em;
@@ -68,7 +70,7 @@
         letter-spacing: -0.045em;
 
         span {
-          color: var(--blue-soft);
+          color: var(--primary);
         }
       }
     }
@@ -77,17 +79,17 @@
       display: grid;
       gap: 20px;
       padding: 4px 0 0 32px;
-      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      border-left: 1px solid rgba(6, 53, 141, 0.16);
 
       p {
-        color: rgba(255, 255, 255, 0.86);
+        color: var(--text);
         font-size: 1.02rem;
         line-height: 1.75;
       }
 
       p:last-child {
         padding-top: 20px;
-        border-top: 1px solid rgba(255, 255, 255, 0.12);
+        border-top: 1px solid rgba(6, 53, 141, 0.12);
       }
     }
 
@@ -102,7 +104,7 @@
       .content {
         padding: 24px 0 0;
         border-left: 0;
-        border-top: 1px solid rgba(255, 255, 255, 0.18);
+        border-top: 1px solid rgba(6, 53, 141, 0.16);
       }
     }
 

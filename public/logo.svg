@@ -2,8 +2,8 @@
   <title id="title">PaginasPro</title>
   <desc id="description">Logotipo de PaginasPro en una sola línea.</desc>
   <text x="2" y="60" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1.8">
-    <tspan fill="#87C5FF">paginas</tspan><tspan fill="#3188F5">pro</tspan>
+    <tspan fill="#06358D">paginas</tspan><tspan fill="#6DB7E9">pro</tspan>
   </text>
-  <rect x="2" y="72" width="84" height="5" rx="2.5" fill="#3188F5" />
+  <rect x="2" y="72" width="84" height="5" rx="2.5" fill="#06358D" />
   <circle cx="222" cy="22" r="8" fill="#E28964" />
 </svg>

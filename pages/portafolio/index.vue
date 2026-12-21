@@ -33,7 +33,7 @@ const projects = [
 
 const cases = [
   {
-    title: ' Landing Page Estrella Immobilien',
+    title: 'Landing Page Estrella Immobilien',
     description: 'Sitio web elegante y moderno sobre propiedad raíz y propiedades en venta y alquiler.',
     image: '/images/portfolio/portfolio-4.webp',
     technologies: ['Vue.js', 'TypeScript', 'StyleX', 'Vercel'],
@@ -49,7 +49,7 @@ const cases = [
     github: 'https://github.com/alejandroyunes/vue-scss-music'
   },
   {
-    title: 'Landing Page Energias Renovables',
+    title: 'Landing Page Energías Renovables',
     description: 'Landing page para una empresa de energías renovables.',
     image: '/images/portfolio/portfolio-6.webp',
     technologies: ['Vue.js', 'TypeScript', 'StyleX', 'Vercel'],
@@ -57,7 +57,7 @@ const cases = [
     github: 'https://github.com/alejandroyunes/vue-solar'
   },
   {
-    title: 'Landing Page banda de Punk Rock',
+    title: 'Landing Page Banda de Punk Rock',
     description: 'Landing page para una banda reconocida en Colombia de Punk Rock.',
     image: '/images/portfolio/portfolio-7.webp',
     technologies: ['React.js', 'TypeScript', 'Styled Components', 'Vercel'],
@@ -91,7 +91,7 @@ usePageSeo({
       <div class="work__grid">
         <article v-for="project in projects" :key="project.title" class="project">
           <div class="project__image-wrapper">
-            <NuxtImg :src="project.image" :alt="project.title" class="project__image" />
+            <NuxtImg :src="project.image" :alt="project.title" class="project__image" loading="lazy" />
           </div>
           <div class="project__content">
             <h3 class="project__title">{{ project.title }}</h3>
@@ -102,14 +102,26 @@ usePageSeo({
               </li>
             </ul>
             <div class="project__links">
-              <NuxtLink :href="project.demo" class="project__link" target="_blank">
-                <LinkSvg />
+              <a
+                :href="project.demo"
+                class="project__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`Vista demo de ${project.title} (se abre en una pestaña nueva)`"
+              >
+                <LinkSvg aria-hidden="true" />
                 <span>Vista Demo</span>
-              </NuxtLink>
-              <NuxtLink :href="project.github" class="project__link" target="_blank">
-                <GithubSvg />
+              </a>
+              <a
+                :href="project.github"
+                class="project__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`Código fuente de ${project.title} en GitHub (se abre en una pestaña nueva)`"
+              >
+                <GithubSvg aria-hidden="true" />
                 <span>Código Fuente</span>
-              </NuxtLink>
+              </a>
             </div>
           </div>
         </article>
@@ -125,7 +137,7 @@ usePageSeo({
       <div class="work__grid">
         <article v-for="project in cases" :key="project.title" class="project">
           <div class="project__image-wrapper">
-            <NuxtImg :src="project.image" :alt="project.title" class="project__image" />
+            <NuxtImg :src="project.image" :alt="project.title" class="project__image" loading="lazy" />
           </div>
           <div class="project__content">
             <h3 class="project__title">{{ project.title }}</h3>
@@ -136,14 +148,26 @@ usePageSeo({
               </li>
             </ul>
             <div class="project__links">
-              <NuxtLink :href="project.demo" class="project__link" target="_blank">
-                <LinkSvg />
+              <a
+                :href="project.demo"
+                class="project__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`Vista demo de ${project.title} (se abre en una pestaña nueva)`"
+              >
+                <LinkSvg aria-hidden="true" />
                 <span>Vista Demo</span>
-              </NuxtLink>
-              <NuxtLink :href="project.github" class="project__link" target="_blank">
-                <GithubSvg />
+              </a>
+              <a
+                :href="project.github"
+                class="project__link"
+                target="_blank"
+                rel="noopener noreferrer"
+                :aria-label="`Código fuente de ${project.title} en GitHub (se abre en una pestaña nueva)`"
+              >
+                <GithubSvg aria-hidden="true" />
                 <span>Código Fuente</span>
-              </NuxtLink>
+              </a>
             </div>
           </div>
         </article>
@@ -173,28 +197,29 @@ usePageSeo({
     font-size: 2.5rem;
     margin-bottom: 1rem * 4;
     text-align: center;
-    color: var(--header);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: var(--heading);
   }
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-    gap: 1rem * 3;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+    gap: 1.5rem;
   }
 }
 
 .project {
-  background-color: var(--backgruond-base);
-  border-radius: 45px;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--background);
+  border: 1px solid color-mix(in srgb, var(--heading) 12%, transparent);
+  border-radius: 32px;
   overflow: hidden;
   transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 
   &:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    transform: translateY(-6px);
+    border-color: var(--primary-soft);
 
     .project__image {
       transform: scale(1.05);
@@ -218,8 +243,11 @@ usePageSeo({
   }
 
   &__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 1rem * 2;
-    background-color: var(--backgruond-opposite);
+    background-color: var(--background);
 
   }
 
@@ -232,6 +260,7 @@ usePageSeo({
   &__description {
     color: var(--text);
     margin-bottom: 1rem;
+    line-height: 1.65;
   }
 
   &__tech-stack {
@@ -246,6 +275,7 @@ usePageSeo({
 
   &__tech {
     font-size: 0.875rem;
+    font-weight: 600;
     color: var(--white);
     padding: 0.5rem 0.8rem;
     background-color: var(--primary);
@@ -254,7 +284,9 @@ usePageSeo({
 
   &__links {
     display: flex;
+    flex-wrap: wrap;
     gap: 1rem;
+    margin-top: auto;
   }
 
   &__link {
@@ -270,6 +302,14 @@ usePageSeo({
 
     &:hover {
       text-decoration: underline;
+    }
+  }
+
+  @media (max-width: 756px) {
+    border-radius: 26px;
+
+    &__content {
+      padding: 1.5rem;
     }
   }
 }

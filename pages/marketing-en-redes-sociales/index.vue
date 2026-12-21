@@ -156,7 +156,7 @@ const servicesCards1 = [
   },
   {
     title: 'Premium',
-    price: '$1,199.999',
+    price: '$1.199.999',
     icon: PremiumSvg,
     iconAlt: 'Paquete Premium de Marketing en Redes Sociales - Publicidad y Gestión en Facebook e Instagram',
     features: [

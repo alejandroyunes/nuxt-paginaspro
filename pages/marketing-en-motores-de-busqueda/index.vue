@@ -85,7 +85,7 @@ const serviceCards = [
   },
   {
     title: 'Pro',
-    price: '$1,199.999',
+    price: '$1.199.999',
     icon: ProSvg,
     iconAlt: 'Paquete SEO Pro - Optimización avanzada de Motores de Búsqueda para medianas empresas',
     features: [
@@ -105,7 +105,7 @@ const serviceCards = [
   },
   {
     title: 'Premium',
-    price: '$1,999.999',
+    price: '$1.999.999',
     icon: PremiumSvg,
     iconAlt: 'Paquete SEO Premium - Estrategia integral de Optimización de Motores de Búsqueda para grandes empresas',
     features: [
@@ -171,4 +171,3 @@ const serviceCards = [
   />
 
 </template>
-

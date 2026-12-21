@@ -73,7 +73,7 @@
               }
 
               &::placeholder {
-                color: var(--gray-base);
+                color: color-mix(in srgb, var(--heading) 65%, transparent);
                 font-size: .9rem;
               }
             }
@@ -139,7 +139,7 @@
               }
 
               &::placeholder {
-                color: var(--gray-base);
+                color: color-mix(in srgb, var(--heading) 65%, transparent);
                 font-size: .9rem;
               }
             }

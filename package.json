@@ -8,11 +8,11 @@
     "node": "26.x"
   },
   "scripts": {
-    "build": "nuxt build",
-    "dev": "nuxt dev --port 3004",
-    "generate": "nuxt generate",
-    "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "build": "node scripts/run-nuxt.mjs build",
+    "dev": "node scripts/run-nuxt.mjs dev --port 3004",
+    "generate": "node scripts/run-nuxt.mjs generate",
+    "preview": "node scripts/run-nuxt.mjs preview",
+    "postinstall": "node scripts/run-nuxt.mjs prepare"
   },
   "dependencies": {
     "@formkit/core": "^1.6.5",

@@ -1,5 +1,12 @@
 @import "./base.scss";
 
+// Reserve the scrollbar's space even when a modal/menu locks scrolling.
+// Without this, setting body { overflow: hidden } removes the scrollbar and
+// shifts the whole centered layout sideways by half its width.
+html {
+  scrollbar-gutter: stable;
+}
+
 body {
   width: 100%;
   color: var(--text);
@@ -48,16 +55,21 @@ body {
   }
 
   a {
+    color: inherit;
     text-decoration: none;
-    color: transparent;
-
-    @media (hover: hover) {
-      a:hover {
-        background-color: transparent;
-      }
-    }
   }
-  
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+:is(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--focus-ring);
+  outline-offset: 3px;
 }
 
 .content-bg {

@@ -3,13 +3,14 @@
     padding: 0 20px;
     z-index: 10;
     position: fixed;
-    backdrop-filter: blur(5px);
+    backdrop-filter: blur(12px);
 
     .container {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background-color: var(--background-base);
+      background-color: color-mix(in srgb, var(--background) 88%, transparent);
+      border: 1px solid color-mix(in srgb, var(--heading) 12%, transparent);
       box-shadow: var(--shadow-base);
       max-width: var(--max-width);
       border-radius: 40px;
@@ -19,6 +20,12 @@
 
       .logo {
         max-width: 146px;
+        display: inline-flex;
+
+        .logo-dark {
+          display: none;
+        }
+
         img {
           display: flex;
           align-items: center;
@@ -33,30 +40,53 @@
         align-items: center;
         
         .dark-mode-icons {
-          display: flex;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
           margin-right: .4rem;
-          padding: 20px 0;
+          padding: 10px;
           cursor: pointer;
+          border: 0;
+          border-radius: 50%;
+          background: transparent;
+          color: var(--heading);
+          line-height: 0;
+          transition: background-color 180ms ease;
+
+          &:hover {
+            background-color: color-mix(in srgb, var(--heading) 12%, transparent);
+          }
   
           .sun,
           .moon {
-            margin-right: 16px;
-            
-            @media (max-width: 768px) {
-              margin: 0 10px;
-            }
+            display: block;
+            margin: 0;
           }
+
           @media (max-width: 768px) {
             margin-right: 0;
           }
         }
   
         .hamburger-menu {
-          padding: 10px 10px 10px 0;
+          align-items: center;
+          justify-content: center;
+          margin-left: .25rem;
+          padding: 10px;
+          border: 0;
+          border-radius: 50%;
+          background: transparent;
+          color: var(--heading);
+          line-height: 0;
           cursor: pointer;
+          transition: background-color 180ms ease;
+
+          &:hover {
+            background-color: color-mix(in srgb, var(--heading) 12%, transparent);
+          }
   
           @media (max-width: 768px) {
-            display: flex;
+            display: inline-flex;
           }
         }
   
@@ -78,6 +108,18 @@
       .container {
         padding:  20px;
         margin: 10px 10px 0;
+      }
+    }
+  }
+
+  :root[data-color-scheme="dark"] .header {
+    .logo {
+      .logo-light {
+        display: none;
+      }
+
+      .logo-dark {
+        display: block;
       }
     }
   }

@@ -474,6 +474,14 @@ const blogData = {
 const postId = Number(slug[1])
 const blog = blogData.blog.find(blog => blog.id === postId)
 
+if (!blog) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Artículo no encontrado',
+    fatal: true,
+  })
+}
+
 </script>
 
 <template>

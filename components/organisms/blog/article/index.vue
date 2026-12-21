@@ -60,17 +60,16 @@ useSeoMeta({
       <div class="heading">
 
         <div class="image">
-          <NuxtPicture
+          <img
             src="/images/blog/blog-author.webp"
-            alt="páginas profesionales Author"
-            format="webp"
-            loading="lazy"
+            alt="Retrato de Juan David Ramírez Londoño"
             width="48"
             height="48"
+            loading="lazy"
           />
         </div>
 
-        <p class="author-name">Juan David Ramirez Londoño</p>
+        <p class="author-name">Juan David Ramírez Londoño</p>
 
       </div>
 
@@ -101,9 +100,9 @@ useSeoMeta({
           />
         </div>
         
-        <div class="step" v-for="step in data.steps" :key="step.id">
+        <div class="step" v-for="(step, index) in data.steps" :key="index">
 
-          <h2 class="title">{{ step.title }}</h2>
+          <h2 v-if="step.title" class="title">{{ step.title }}</h2>
           
           <p v-if="step.description" class="description">
             <strong>{{ step.step }}</strong>
@@ -131,8 +130,9 @@ useSeoMeta({
             :height="step.imgHeight"
           />
 
-          <div v-if="step.resource" class="external-link" aria-label="link">⬇️📦
-             <a :href="step.resource">{{ step.resource }}</a>
+          <div v-if="step.resource" class="external-link">
+            <span aria-hidden="true">⬇️📦</span>
+            <a :href="step.resource" target="_blank" rel="noopener noreferrer">{{ step.resource }}</a>
           </div>
 
         </div>

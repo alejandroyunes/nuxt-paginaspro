@@ -18,6 +18,12 @@
     background-color: var(--background);
 
     .top-nav-logo {
+      display: inline-flex;
+
+      .logo-dark {
+        display: none;
+      }
+
       img {
         height: auto;
         width: 146px;
@@ -30,6 +36,8 @@
     .animation-exit {
       display: flex;
       cursor: pointer;
+      border: 0;
+      padding: 0;
       background-color: var(--background-opposite-base);
       border-radius: 50%;
       align-items: center;
@@ -187,5 +195,16 @@
     right: -80vw;
     width: 80vw;
   }
-}
 
+  :root[data-color-scheme="dark"] & {
+    .top-nav-header .top-nav-logo {
+      .logo-light {
+        display: none;
+      }
+
+      .logo-dark {
+        display: block;
+      }
+    }
+  }
+}

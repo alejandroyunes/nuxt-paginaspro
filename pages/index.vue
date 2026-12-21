@@ -22,9 +22,9 @@ const serviceCards = [
     price: '$399.999',
     icon: PromoSvg,
     iconAlt: 'Imagen que simboliza el servicio de marketing en redes sociales',
-    description: 'Nuestro equipo de expertos en marketing en redes sociales te ayudará a aumentar tus oportunidades de negocio. Enfocandose en clientes potenciales en función de grupos demográficos.',
+    description: 'Nuestro equipo de expertos en marketing en redes sociales te ayudará a aumentar tus oportunidades de negocio. Enfocándose en clientes potenciales en función de grupos demográficos.',
     buttonText: 'Leer más',
-    link: 'marketing-en-redes-sociales'
+    link: '/marketing-en-redes-sociales'
   },
   {
     title: 'Hosting',
@@ -34,7 +34,7 @@ const serviceCards = [
     iconAlt: 'Imagen que simboliza el servicio de alojamiento web',
     description: 'Potente alojamiento de sitios web en servidores en la nube de alta calidad de Amazon Web Services, administramos tus sitios web y servidores con alertas de seguridad.',
     buttonText: 'Leer más',
-    link: 'alojamiento-web-administrado-cpanel'
+    link: '/alojamiento-web-administrado-cpanel'
   },
   {
     title: 'SEO',
@@ -42,9 +42,9 @@ const serviceCards = [
     price: '$999.999',
     icon: PremiumSvg,
     iconAlt: 'Imagen que simboliza el servicio de marketing en motores de búsqueda',
-    description: 'Utilizamos tecnicas white hat para aparecer en los principales motores de búsqueda con nuestro servicio de optimización de motores de búsqueda y marketing de motores de búsqueda.',
+    description: 'Utilizamos técnicas white hat para aparecer en los principales motores de búsqueda con nuestro servicio de optimización de motores de búsqueda y marketing de motores de búsqueda.',
     buttonText: 'Leer más',
-    link: 'marketing-en-motores-de-busqueda'
+    link: '/marketing-en-motores-de-busqueda'
   }
 ]
 

@@ -11,7 +11,6 @@ usePageSeo({
 
 <template>
   <Title
-    martinTop
     title="Contacto"
     description="Contáctanos para obtener más información sobre nuestros servicios." />
     

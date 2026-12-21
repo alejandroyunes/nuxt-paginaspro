@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import './contact-promo-modal.scss'
-import { ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { reset } from '@formkit/core'
 import { AxiosError } from 'axios'
 import Loading from '~/components/atoms/loading/loading-icon/index.vue'
@@ -28,6 +28,25 @@ type Props = {
 const { toggleModal } = defineProps<{
   toggleModal: () => void
 }>()
+const closeButton = ref<HTMLButtonElement | null>(null)
+
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    toggleModal()
+  }
+}
+
+onMounted(async () => {
+  document.body.style.overflow = 'hidden'
+  window.addEventListener('keydown', handleKeydown)
+  await nextTick()
+  closeButton.value?.focus()
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', handleKeydown)
+})
 
 const submitHandler = async (createForm: Props) => {
   isLoading.value = true
@@ -64,31 +83,39 @@ const submitHandler = async (createForm: Props) => {
 </script>
 
 <template>
-  <section class="contact-promo-modal">
+  <section class="contact-promo-modal" role="dialog" aria-modal="true" aria-labelledby="promo-modal-title" @click.self="toggleModal">
     <div class="contact-promo-modal-inner">
       
-      <div @click="toggleModal" class="contact-promo-modal-btn-close">
-        <CrossSvg />
-      </div>
+      <button
+        ref="closeButton"
+        type="button"
+        class="contact-promo-modal-btn-close"
+        aria-label="Cerrar ventana"
+        @click="toggleModal"
+      >
+        <CrossSvg aria-hidden="true" />
+      </button>
 
       <div class="contact-promo-modal-form" v-if="!isConfirmInfoVisible">
 
-        <h2 class="contact-promo-modal-title"><span>¡Aprovecha esta promoción </span> ahora!</h2>
+        <h2 id="promo-modal-title" class="contact-promo-modal-title"><span>¡Aprovecha esta promoción </span> ahora!</h2>
 
         <FormKit type="form" id="contact-promo-modal-form" #default="{ state }" @submit="submitHandler">
 
           <FormKit type="group" name="contact">
            
             <div class="form-group-input">
-              <label for="name">Nombre</label>
-              <FormKit type="text" placeholder="Juan Pérez" maxLength="30" minLength="3" v-model="name" name="name"
+              <label for="promo-name">Nombre</label>
+              <FormKit type="text" id="promo-name" autocomplete="name" placeholder="Juan Pérez" maxLength="30" minLength="3" v-model="name" name="name"
                 validation="required" />
             </div>
 
             <div class="form-group-input">
-              <label for="email">Email</label>
+              <label for="promo-email">Email</label>
               <FormKit
                 type="email"
+                id="promo-email"
+                autocomplete="email"
                 placeholder="juanperez@email.com"
                 v-model="email"
                 name="email"
@@ -102,7 +129,7 @@ const submitHandler = async (createForm: Props) => {
 
       </div>
 
-      <div v-else class="contact-promo-modal-info">
+      <div v-else class="contact-promo-modal-info" role="status" aria-live="polite">
 
         <h3 v-show="isLoading" class="contact-promo-modal-title">Cargando...</h3>
         <p v-show="isLoading" class="contact-promo-modal-description">Cargando...</p>

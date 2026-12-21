@@ -84,4 +84,18 @@
     }
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    height: auto;
+
+    .message {
+      position: static;
+      width: fit-content;
+      animation: none;
+
+      > div:not(:first-child) {
+        display: none;
+      }
+    }
+  }
+
 }

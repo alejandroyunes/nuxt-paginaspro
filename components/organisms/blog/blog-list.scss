@@ -10,6 +10,26 @@
     display: flex;
     flex-direction: column;
     align-items: center;
+    height: 100%;
+
+    .card-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      border-radius: 16px;
+      transition: transform 220ms ease;
+
+      &:hover {
+        transform: translateY(-4px);
+
+        .title {
+          text-decoration: underline;
+          text-decoration-color: var(--primary-soft);
+          text-underline-offset: 4px;
+        }
+      }
+    }
 
     .image {
       cursor: pointer;
@@ -58,6 +78,7 @@
 
   @media (max-width: 756px) {
     grid-template-columns: 1fr;
+    gap: 32px;
   }
 
 }

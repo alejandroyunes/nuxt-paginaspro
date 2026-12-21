@@ -13,7 +13,6 @@ usePageSeo({
 
 <template>
   <Title
-    martinTop
     title="Sugerencias"
     description="Envíanos tus sugerencias y comentarios sobre Paginas Profesionales" />
   

@@ -13,7 +13,6 @@ usePageSeo({
 
 <template>
   <Title
-    martinTop
     title="Contacte al Soporte Técnico de Paginas Profesionales"
     description="Para ayudarnos a procesar rápidamente su solicitud, complete todos los campos a continuación." />
   

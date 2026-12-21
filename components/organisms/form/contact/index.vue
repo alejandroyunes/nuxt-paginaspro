@@ -11,7 +11,7 @@ const name = ref('')
 const email = ref('')
 const message = ref('')
 
-const isResponseError = ref(true)
+const isResponseError = ref(false)
 const isRequestError = ref(false)
 const isSuccess = ref(false)
 const isLoading = ref(false)
@@ -57,6 +57,10 @@ const submitHandler = async (createForm: Props) => {
   isLoading.value = false
 }
 
+const closeInfo = () => {
+  isConfirmInfoVisible.value = false
+}
+
 </script>
 
 <template>
@@ -70,32 +74,37 @@ const submitHandler = async (createForm: Props) => {
 
           <div class="form-group-inline">
             <div class="form-group-input">
-              <label for="name">Nombre</label>
+              <label for="contact-name">Nombre</label>
               <FormKit
                 type="text"
+                id="contact-name"
                 placeholder="Ana"
                 maxLength="30"
                 minLength="3"
                 v-model="name"
                 name="name"
+                autocomplete="name"
                 validation="required" />
             </div>
 
             <div class="form-group-input">
-              <label for="email">Email</label>
+              <label for="contact-email">Email</label>
               <FormKit
                 type="email"
+                id="contact-email"
                 placeholder="ana@email.com"
                 v-model="email"
                 name="email"
+                autocomplete="email"
                 validation="required|email" />
             </div>
           </div>
 
           <div class="form-group-textarea">
-            <label for="message">Mensaje</label>
+            <label for="contact-message">Mensaje</label>
             <FormKit
               type="textarea"
+              id="contact-message"
               name="message"
               placeholder="Mensaje"
               maxLength="85"
@@ -111,7 +120,7 @@ const submitHandler = async (createForm: Props) => {
 
     </div>
 
-    <div v-else class="contact-form-info">
+    <div v-else class="contact-form-info" role="status" aria-live="polite">
 
       <h3 v-show="isLoading" class="contact-form-title">Cargando...</h3>
       <p v-show="isLoading" class="contact-form-description">Cargando...</p>
@@ -126,7 +135,7 @@ const submitHandler = async (createForm: Props) => {
       <h3 v-show="isRequestError" class="contact-form-title">Error</h3>
       <p v-show="isRequestError" class="contact-form-description">Hubo un error al enviar el mensaje, por favor intenta de nuevo.</p>
 
-      <Button v-show="!isLoading && !isSuccess" text="Cerrar" @click="isConfirmInfoVisible = false" />
+      <Button v-show="!isLoading" text="Cerrar" @click="closeInfo" />
 
     </div>
 

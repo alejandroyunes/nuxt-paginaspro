@@ -1,4 +1,7 @@
 .blog-article {
+  --article-link: var(--primary);
+  --article-accent: var(--danger);
+
   display: grid;
   grid-template-columns: minmax(auto, 18.9%) minmax(0, 1fr) auto;
   grid-template-areas: "author article info-box";
@@ -94,7 +97,7 @@
         margin: 0;
         font-weight: 600;
         text-transform: uppercase;
-        color: var(--danger);
+        color: var(--article-accent);
         padding-bottom: 16px;
       }
 
@@ -148,7 +151,7 @@
             font-size: 1em;
             margin: 0;
             font-weight: 600;
-            color: var(--danger);
+            color: var(--article-accent);
           }
   
           li {
@@ -170,11 +173,13 @@
           width: 100%;
           display: block;
           border-radius: 16px;
-          overflow: auto;
-          overflow-wrap: normal;
-          white-space: pre-line;
-          word-wrap: normal;
-          color: var(--info);
+          padding: 16px 20px;
+          margin: 12px 0;
+          background-color: var(--background-soft);
+          border: 1px solid var(--border);
+          white-space: pre-wrap;
+          overflow-wrap: anywhere;
+          color: var(--heading);
         }
   
         .image {
@@ -189,8 +194,12 @@
   
         .external-link {
           padding-top: 8px;
+          overflow-wrap: anywhere;
+
           a {
-            color: var(--primary);
+            color: var(--article-link);
+            text-decoration: underline;
+            text-underline-offset: 3px;
           }
         }
       }
@@ -244,5 +253,10 @@
       "article"
       "info-box"
       "author";
+  }
+
+  :root[data-color-scheme="dark"] & {
+    --article-link: var(--blue-soft);
+    --article-accent: var(--secondary);
   }
 }

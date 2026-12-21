@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import './services-modal.scss'
-import { ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
 import { reset } from '@formkit/core'
 import { AxiosError } from 'axios'
 import Loading from '~/components/atoms/loading/loading-icon/index.vue'
@@ -32,6 +32,25 @@ type ServicesFormModel = {
 }
 
 const { toggleModal, serviceItem, service } = defineProps<ServicesMarketingProps>()
+const closeButton = ref<HTMLButtonElement | null>(null)
+
+const handleKeydown = (event: KeyboardEvent) => {
+  if (event.key === 'Escape') {
+    toggleModal()
+  }
+}
+
+onMounted(async () => {
+  document.body.style.overflow = 'hidden'
+  window.addEventListener('keydown', handleKeydown)
+  await nextTick()
+  closeButton.value?.focus()
+})
+
+onBeforeUnmount(() => {
+  document.body.style.overflow = ''
+  window.removeEventListener('keydown', handleKeydown)
+})
 
 const submitHandler = async (form: ServicesFormModel ) => {
   isLoading.value = true
@@ -73,25 +92,33 @@ const submitHandler = async (form: ServicesFormModel ) => {
 </script>
 
 <template>
-  <section class="services-modal">
+  <section class="services-modal" role="dialog" aria-modal="true" aria-labelledby="services-modal-title" @click.self="toggleModal">
     <div class="services-modal-inner">
       
-      <div @click="toggleModal" class="services-modal-btn-close">
-        <CrossSvg />
-      </div>
+      <button
+        ref="closeButton"
+        type="button"
+        class="services-modal-btn-close"
+        aria-label="Cerrar ventana"
+        @click="toggleModal"
+      >
+        <CrossSvg aria-hidden="true" />
+      </button>
 
       <div class="services-modal-form" v-if="!isConfirmInfoVisible">
 
-        <h2 class="services-modal-title"><span>Solicitar servicio: </span>{{ serviceItem }}</h2>
+        <h2 id="services-modal-title" class="services-modal-title"><span>Solicitar servicio: </span>{{ serviceItem }}</h2>
 
         <FormKit type="form" id="services-modal-form" #default="{ state }" @submit="submitHandler">
 
           <FormKit type="group" name="services">
            
             <div class="form-group-input">
-              <label for="name">Nombre</label>
+              <label for="service-name">Nombre</label>
               <FormKit
                 type="text"
+                id="service-name"
+                autocomplete="name"
                 placeholder="Juan Pérez"
                 maxLength="30"
                 minLength="3"
@@ -101,9 +128,11 @@ const submitHandler = async (form: ServicesFormModel ) => {
             </div>
 
             <div class="form-group-input">
-              <label for="email">Email</label>
+              <label for="service-email">Email</label>
               <FormKit
                 type="email"
+                id="service-email"
+                autocomplete="email"
                 placeholder="juanperez@email.com"
                 v-model="email"
                 name="email"
@@ -117,7 +146,7 @@ const submitHandler = async (form: ServicesFormModel ) => {
 
       </div>
 
-      <div v-else class="services-modal-info">
+      <div v-else class="services-modal-info" role="status" aria-live="polite">
 
         <h3 v-show="isLoading" class="services-modal-title">Cargando...</h3>
         <p v-show="isLoading" class="services-modal-description">Cargando...</p>
@@ -138,4 +167,3 @@ const submitHandler = async (form: ServicesFormModel ) => {
     </div>
   </section>
 </template>
-

@@ -25,7 +25,7 @@ const billboardData = {
   title: 'Expertos en Diseño Web - Servicio Profesional',
   subtitle: 'soluciones web personalizadas.',
   text: [
-    'Somos una empresa líder en diseño web y desarrollo digital en Colombia, ofreciendo soluciones profesionales para pequeñas empresas, corporaciones y necesidades individuales.Creamos sitios web destacados que impulsan el crecimiento orgánico y fortalecen su presencia digital', 
+    'Somos una empresa líder en diseño web y desarrollo digital en Colombia, ofreciendo soluciones profesionales para pequeñas empresas, corporaciones y necesidades individuales. Creamos sitios web destacados que impulsan el crecimiento orgánico y fortalecen su presencia digital.',
     'Nos especializamos en diseño web responsivo, desarrollo de aplicaciones web, SEO y marketing digital integral. Nuestro objetivo es atraer más atención a su sitio y establecer una posición dominante en su industria.',
     'Los beneficios de nuestro trabajo incluyen aumento del tráfico orgánico, mejora de la experiencia del usuario, incremento en las conversiones y fortalecimiento de la imagen de marca.'
   ]
@@ -48,23 +48,19 @@ const serviceCards = [
     price: '$999.999',
     icon: ProSvg,
     iconAlt: 'Servicio Web Pro - Creación de un Sitio Web de 5 Páginas con Alojamiento Gratis',
-    description: '¡Obtén un sitio web de comercio electrónico con 5 páginas y alojamiento GRATIS tu primer año!',
+    description: '¡Obtén un sitio web profesional de 5 páginas y alojamiento GRATIS tu primer año!',
     buttonText: 'Leer más',
-    onClick: () => {
-      console.log('toggleEvent 2')
-    }
+    onClick: toggleModal
   },
   {
     title: 'Premium',
     subtitle: 'Promoción de tienda online',
-    price: '$4,999.999',
+    price: '$4.999.999',
     icon: PremiumSvg,
     iconAlt: 'Servicio Premium de Promoción de Tienda Online con Alojamiento Gratis',
-    description: '¡Obtén un sitio web de comercio electrónico con 5 páginas y alojamiento GRATIS tu primer año!',
+    description: '¡Obtén una tienda online completa y alojamiento GRATIS tu primer año!',
     buttonText: 'Leer más',
-    onClick: () => {
-      console.log('toggleEvent 3')
-    }
+    onClick: toggleModal
   },
 ]
 

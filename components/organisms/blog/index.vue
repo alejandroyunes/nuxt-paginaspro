@@ -19,7 +19,7 @@ const { data } = defineProps<Props>()
 <template>
   <section class="blog-list">
     <div class="card" v-for="post in data" :key="post.id">
-      <NuxtLink :to="`/blog/${post.url}/${post.id}`">
+      <NuxtLink class="card-link" :to="`/blog/${post.url}/${post.id}`">
         <div class="image">
           <NuxtPicture
             :src="post.img"

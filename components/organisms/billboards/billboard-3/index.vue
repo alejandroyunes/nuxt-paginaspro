@@ -19,9 +19,9 @@ import AnimatedColorfulText from '~/components/atoms/animated-colorful-text/inde
     />
 
     <div class="details">
-      <h2>Desbloquea tu Identidad
+      <h1 class="title">Desbloquea tu Identidad
         <AnimatedColorfulText>Visual</AnimatedColorfulText>
-      </h2>
+      </h1>
 
       <p>
         Ofrecemos un servicio de diseño gráfico de alta calidad a precios competitivos, lo que nos permite apoyar o integrarnos como parte de su equipo de marketing.

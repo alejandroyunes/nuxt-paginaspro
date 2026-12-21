@@ -34,7 +34,8 @@
 }
 
 .glow-on:active {
-  color: var(--black)
+  color: var(--white);
+  transform: translateY(1px);
 }
 
 .glow-on:active:after {

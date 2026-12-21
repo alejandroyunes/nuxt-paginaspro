@@ -19,7 +19,7 @@ const handleClick = () => {
   }
 
   if (externalLink && !disabled) {
-    window.open(externalLink, '_blank')
+    window.open(externalLink, '_blank', 'noopener,noreferrer')
   }
 
   if (onClick && !disabled) {
@@ -29,7 +29,13 @@ const handleClick = () => {
 </script>
 
 <template>
-  <button class="fill-btn" :class="{ 'btn-disabled': disabled }" type="button" @click="handleClick">
+  <button
+    class="fill-btn"
+    :class="{ 'btn-disabled': disabled }"
+    type="button"
+    :disabled="disabled"
+    @click="handleClick"
+  >
     {{ text }}
   </button>
 </template>

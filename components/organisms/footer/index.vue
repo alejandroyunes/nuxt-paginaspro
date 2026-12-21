@@ -30,7 +30,15 @@ const navigationLinks = [
       <div class="brand">
         <NuxtLink to="/" aria-label="Ir al inicio">
           <NuxtPicture
-            class="image"
+            class="image image-light"
+            src="/logo-footer-light.svg"
+            alt="Logo de Páginas Profesionales"
+            densities="x1"
+            sizes="xs:210px md:210px xl:210px"
+            format="svg"
+          />
+          <NuxtPicture
+            class="image image-dark"
             src="/logo-footer.svg"
             alt="Logo de Páginas Profesionales"
             densities="x1"

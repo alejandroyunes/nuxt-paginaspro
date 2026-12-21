@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 235 90" style="background: transparent;" role="img" aria-labelledby="title description">
+  <title id="title">PaginasPro</title>
+  <desc id="description">Logotipo de PaginasPro en una sola línea.</desc>
+  <text x="2" y="60" font-family="Inter, Arial, sans-serif" font-size="38" font-weight="800" letter-spacing="-1.8">
+    <tspan fill="#06358D">paginas</tspan><tspan fill="#274355">pro</tspan>
+  </text>
+  <rect x="2" y="72" width="84" height="5" rx="2.5" fill="#06358D" />
+  <circle cx="222" cy="22" r="8" fill="#E28964" />
+</svg>

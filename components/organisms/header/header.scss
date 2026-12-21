@@ -57,10 +57,13 @@
             background-color: color-mix(in srgb, var(--heading) 12%, transparent);
           }
   
-          .sun,
-          .moon {
+          .theme-icon {
             display: block;
             margin: 0;
+          }
+
+          .theme-icon--sun {
+            display: none;
           }
 
           @media (max-width: 768px) {
@@ -119,6 +122,16 @@
       }
 
       .logo-dark {
+        display: block;
+      }
+    }
+
+    .container .details .dark-mode-icons {
+      .theme-icon--moon {
+        display: none;
+      }
+
+      .theme-icon--sun {
         display: block;
       }
     }

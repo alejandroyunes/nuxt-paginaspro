@@ -16,8 +16,7 @@ const isDarkMode = ref(false)
 const hamburgerButton = ref<HTMLButtonElement | null>(null)
 
 onMounted(() => {
-  const theme = localStorage.getItem('theme')
-  isDarkMode.value = theme === null || theme === 'dark'
+  isDarkMode.value = document.documentElement.dataset.colorScheme === 'dark'
 })
 
 const handleTheme = () => {
@@ -71,12 +70,12 @@ watch(isSliderTopNavOpen, async (open, wasOpen) => {
         <button
           type="button"
           class="dark-mode-icons"
-          :aria-label="isDarkMode ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
-          :title="isDarkMode ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'"
+          aria-label="Cambiar tema de color"
+          title="Cambiar tema de color"
           @click="handleTheme"
         >
-          <MoonSvg v-if="!isDarkMode" class="icon sun" aria-hidden="true" />
-          <SunSvg v-else class="icon moon" aria-hidden="true" />
+          <MoonSvg class="theme-icon theme-icon--moon" aria-hidden="true" />
+          <SunSvg class="theme-icon theme-icon--sun" aria-hidden="true" />
         </button>
 
         <Dropdown class="desktop-only" />

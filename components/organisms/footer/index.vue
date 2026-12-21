@@ -13,29 +13,68 @@ const socialLinks = [
   { icon: InstagramSvg, to: 'https://instagram.com/paginasprofesionales.co', label: 'Visítanos en Instagram' },
 ]
 
+const navigationLinks = [
+  { label: 'Diseño web', to: '/diseno-web' },
+  { label: 'Diseño gráfico', to: '/diseno-grafico' },
+  { label: 'Marketing SEO', to: '/marketing-en-motores-de-busqueda' },
+  { label: 'Redes sociales', to: '/marketing-en-redes-sociales' },
+  { label: 'Portafolio', to: '/portafolio' },
+  { label: 'Blog', to: '/blog' },
+]
+
 </script>
 
 <template>
   <footer class="footer-content">
-
-    <NuxtPicture
-      class="image"
-      src="/logo.svg"
-      alt="Logo de páginas profesionales"
-      densities="x1"
-      sizes="xs:235px md:235px xl:235px"
-      format="svg"
-    />
-    <h2 class="title">Páginas Profesionales</h2>
-
-    <ul class="social-links">
-      <li class="item" v-for="socialLink in socialLinks" :key="socialLink.to">
-        <NuxtLink :to="socialLink.to" :aria-label="socialLink.label" rel="noopener noreferrer" target="_blank">
-          <component :is="socialLink.icon" />
+    <div class="footer-inner">
+      <div class="brand">
+        <NuxtLink to="/" aria-label="Ir al inicio">
+          <NuxtPicture
+            class="image"
+            src="/logo-footer.svg"
+            alt="Logo de Páginas Profesionales"
+            densities="x1"
+            sizes="xs:210px md:210px xl:210px"
+            format="svg"
+          />
         </NuxtLink>
-      </li>
-    </ul>
+        <p class="description">
+          Creamos experiencias digitales que ayudan a las marcas a crecer con estrategia,
+          diseño y tecnología.
+        </p>
+      </div>
 
-    <p class="copyright">&copy; {{ currentYear }} Páginas Profesionales.</p>
+      <nav class="footer-navigation" aria-label="Navegación del pie de página">
+        <h2 class="title">Explora</h2>
+        <ul class="navigation-links">
+          <li v-for="link in navigationLinks" :key="link.to">
+            <NuxtLink :to="link.to">{{ link.label }}</NuxtLink>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="footer-contact">
+        <h2 class="title">Conversemos</h2>
+        <p>¿Tienes un proyecto en mente?</p>
+        <NuxtLink class="contact-link" to="/contacto">
+          Contáctanos
+          <span aria-hidden="true">→</span>
+        </NuxtLink>
+
+        <ul class="social-links" aria-label="Redes sociales">
+          <li class="item" v-for="socialLink in socialLinks" :key="socialLink.to">
+            <NuxtLink :to="socialLink.to" :aria-label="socialLink.label" rel="noopener noreferrer" target="_blank">
+              <component :is="socialLink.icon" />
+            </NuxtLink>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="copyright">&copy; {{ currentYear }} Páginas Profesionales.</p>
+      <NuxtLink to="/sugerencias">Sugerencias</NuxtLink>
+      <NuxtLink to="/contacta-con-soporte">Soporte</NuxtLink>
+    </div>
   </footer>
 </template>

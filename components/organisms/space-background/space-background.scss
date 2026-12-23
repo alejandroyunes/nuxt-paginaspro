@@ -1,0 +1,1342 @@
+// Animated space backdrop shared by every page. The scene is drawn inline in
+// the component so it stays crisp at any size and the animations can be
+// switched off with prefers-reduced-motion.
+.space-background {
+  --space-top: #02050d;
+  --space-mid: #051326;
+  --space-bottom: #0b2138;
+  --space-nebula: #3c78c8;
+  --star: #eef7ff;
+  --sun-core: #fff7e4;
+  --sun-glow: #ffd38a;
+  --satellite-bus: #e8f2fc;
+  --satellite-bus-shade: #9fb4ca;
+  --satellite-bus-line: #7d95af;
+  --satellite-gold: #efb33f;
+  --satellite-panel-light: #3f8fdb;
+  --satellite-panel-deep: #0e3b72;
+  --satellite-panel-line: #a6dcff;
+  --satellite-light: #ffe7a3;
+  --satellite-glow: #72c8ff;
+  --spaceship-hull: #eaf3fd;
+  --spaceship-hull-shade: #a9bdd4;
+  --spaceship-line: #7d95af;
+  --spaceship-blue: #2f7bd0;
+  --spaceship-blue-deep: #123f74;
+  --spaceship-gold: #efb33f;
+  --spaceship-glass: #a5e0ff;
+  --spaceship-flame: #ffb63d;
+  --spaceship-flame-core: #fff1c0;
+  --spaceship-glow: #ffd27a;
+
+  --earth-ocean-light: #67c0ff;
+  --earth-ocean-mid: #1667b5;
+  --earth-ocean-dark: #062f66;
+  --earth-land-light: #5bc07c;
+  --earth-land-dark: #1f6c45;
+  --earth-land-line: #123f2d;
+  --earth-ice: #effaff;
+  --earth-lake: #1b6fb8;
+  --earth-colombia: #ffd95a;
+  --earth-cloud: #ffffff;
+  --earth-halo: #71c8ff;
+  --earth-rim-bright: #a9e4ff;
+  --earth-rim-mid: #6ec8ff;
+  --earth-rim-dim: #1f5c83;
+  --earth-shadow: #020812;
+  --earth-highlight: #ffffff;
+  --earth-shadow-opacity: 0.72;
+  --earth-highlight-opacity: 0.22;
+  --earth-halo-opacity: 0.32;
+  --earth-cloud-base-opacity: 0.2;
+  --earth-cloud-detail-opacity: 0.26;
+
+  --suit: #f7faff;
+  --suit-shade: #c9d8ea;
+  --suit-line: #7f97b2;
+  --pack: #cfdceb;
+  --pack-light: #edf5fd;
+  --hose: #b3c7de;
+  --glove: #586a7d;
+  --boot: #667b91;
+  --boot-sole: #3d4b5c;
+  --glove-shade: #465466;
+  --visor-1: #ffe08a;
+  --visor-2: #d48612;
+  --visor-3: #7a3a00;
+  --visor-edge: #dda03a;
+  --visor-frame: #1b2533;
+  --detail-red: #ec6857;
+  --detail-blue: #4aa8ff;
+  --detail-dark: #52657b;
+  --flag-yellow: #fcd116;
+  --flag-blue: #003893;
+  --flag-red: #ce1126;
+  --tether: #cfe1f5;
+
+  --space-sunlight: radial-gradient(
+    ellipse 90% 75% at -10% 28%,
+    color-mix(in srgb, var(--sun-core) 22%, transparent) 0%,
+    color-mix(in srgb, var(--sun-glow) 7%, transparent) 34%,
+    transparent 82%
+  );
+
+  --space-overlay:
+    var(--space-sunlight),
+    linear-gradient(90deg, rgba(2, 5, 13, 0.78) 0%, rgba(2, 5, 13, 0.42) 42%, rgba(2, 5, 13, 0.02) 100%),
+    linear-gradient(
+      180deg,
+      rgba(2, 5, 13, 0.4) 0%,
+      rgba(2, 5, 13, 0) 24%,
+      rgba(2, 5, 13, 0) 70%,
+      rgba(2, 5, 13, 0.55) 100%
+    );
+
+  position: sticky;
+  top: 0;
+  z-index: -1;
+  display: block;
+  height: 100vh;
+  height: 100svh;
+  margin-bottom: -100vh;
+  margin-bottom: -100svh;
+  overflow: hidden;
+  pointer-events: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--space-overlay);
+    pointer-events: none;
+  }
+}
+
+.space-scene {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+// Light theme is daytime: bright blue sky, a visible sun bloom from the left,
+// a fully lit Earth, and no star field.
+:root[data-color-scheme='light'] .space-background {
+  --space-top: #5fb0e8;
+  --space-mid: #9bd5f6;
+  --space-bottom: #eaf8ff;
+  --space-nebula: #b9e1ff;
+  --star: #87aed6;
+  --sun-core: #fffef7;
+  --sun-glow: #ffcf75;
+  --satellite-bus: #ffffff;
+  --satellite-bus-shade: #cbd9e8;
+  --satellite-bus-line: #8197b0;
+  --satellite-gold: #e7a62d;
+  --satellite-panel-light: #75bdf0;
+  --satellite-panel-deep: #2a72b0;
+  --satellite-panel-line: #d4eeff;
+  --satellite-light: #fff2c4;
+  --satellite-glow: #c7e9ff;
+  --spaceship-hull: #ffffff;
+  --spaceship-hull-shade: #cbd9e8;
+  --spaceship-line: #8197b0;
+  --spaceship-blue: #4e9be0;
+  --spaceship-blue-deep: #2a70ad;
+  --spaceship-gold: #e7a62d;
+  --spaceship-glass: #d0eeff;
+  --spaceship-flame: #e89f25;
+  --spaceship-flame-core: #fff7dd;
+  --spaceship-glow: #ffe2a5;
+
+  --earth-ocean-light: #90d8ff;
+  --earth-ocean-mid: #2f8fdc;
+  --earth-ocean-dark: #125c9e;
+  --earth-land-light: #9ae4a8;
+  --earth-land-dark: #4aa36d;
+  --earth-land-line: #2f7550;
+  --earth-ice: #ffffff;
+  --earth-lake: #2f8fdc;
+  --earth-colombia: #d79a00;
+  --earth-cloud: #ffffff;
+  --earth-halo: #dff4ff;
+  --earth-rim-bright: #ffffff;
+  --earth-rim-mid: #c7ebff;
+  --earth-rim-dim: #7fbce2;
+  --earth-shadow: #2d5b88;
+  --earth-highlight: #ffffff;
+  --earth-shadow-opacity: 0.06;
+  --earth-highlight-opacity: 0.22;
+  --earth-halo-opacity: 0.16;
+  --earth-cloud-base-opacity: 0.4;
+  --earth-cloud-detail-opacity: 0.48;
+
+  --suit: #ffffff;
+  --suit-shade: #cbd9ea;
+  --suit-line: #8198b2;
+  --pack: #cfdceb;
+  --pack-light: #eaf2fc;
+  --hose: #b8c9dc;
+  --glove: #6a7d91;
+  --boot: #7b8ea3;
+  --boot-sole: #5c6f84;
+  --glove-shade: #596b7f;
+  --visor-1: #ffe7a5;
+  --visor-2: #d99a2e;
+  --visor-3: #8d4c06;
+  --visor-edge: #c98d2b;
+  --visor-frame: #3a4b5f;
+  --detail-red: #e46d5c;
+  --detail-blue: #3f9fe8;
+  --detail-dark: #6c7f94;
+  --flag-yellow: #fcd116;
+  --flag-blue: #003893;
+  --flag-red: #ce1126;
+  --tether: #6e8fae;
+
+  --space-sunlight: radial-gradient(
+      circle 10vmax at 6% 23%,
+      var(--sun-core) 0%,
+      #fff9e6 30%,
+      rgba(255, 239, 195, 0.7) 48%,
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 65vmax at 6% 23%,
+      rgba(255, 244, 208, 0.16) 0%,
+      rgba(255, 244, 208, 0) 60%
+    );
+
+  --space-overlay:
+    var(--space-sunlight),
+    linear-gradient(90deg, rgba(255, 253, 246, 0.2) 0%, rgba(255, 253, 246, 0.05) 38%, rgba(255, 253, 246, 0) 68%),
+    linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.08) 0%,
+      rgba(255, 255, 255, 0) 20%,
+      rgba(255, 255, 255, 0) 76%,
+      rgba(255, 247, 229, 0.15) 100%
+    );
+}
+
+:root[data-color-scheme='light'] .space-stars,
+:root[data-color-scheme='light'] .space-nebula-rect {
+  display: none;
+}
+
+:root[data-color-scheme='light'] .satellite-glow,
+:root[data-color-scheme='light'] .spaceship-glow {
+  opacity: 0.35;
+}
+
+// ---------------------------------------------------------------------------
+// SVG paint
+// ---------------------------------------------------------------------------
+
+.space-sky-stop-top {
+  stop-color: var(--space-top);
+}
+
+.space-sky-stop-mid {
+  stop-color: var(--space-mid);
+}
+
+.space-sky-stop-bottom {
+  stop-color: var(--space-bottom);
+}
+
+.space-nebula-stop-1 {
+  stop-color: var(--space-nebula);
+  stop-opacity: 0.34;
+}
+
+.space-nebula-stop-2 {
+  stop-color: var(--space-nebula);
+  stop-opacity: 0.08;
+}
+
+.space-nebula-stop-3 {
+  stop-color: var(--space-nebula);
+  stop-opacity: 0;
+}
+
+.satellite-glow-stop-1 {
+  stop-color: var(--satellite-glow);
+  stop-opacity: 0.28;
+}
+
+.satellite-glow-stop-2 {
+  stop-color: var(--satellite-glow);
+  stop-opacity: 0.08;
+}
+
+.satellite-glow-stop-3 {
+  stop-color: var(--satellite-glow);
+  stop-opacity: 0;
+}
+
+.satellite-panel-stop-light {
+  stop-color: var(--satellite-panel-light);
+}
+
+.satellite-panel-stop-deep {
+  stop-color: var(--satellite-panel-deep);
+}
+
+.spaceship-glow-stop-1 {
+  stop-color: var(--spaceship-glow);
+  stop-opacity: 0.34;
+}
+
+.spaceship-glow-stop-2 {
+  stop-color: var(--spaceship-glow);
+  stop-opacity: 0.1;
+}
+
+.spaceship-glow-stop-3 {
+  stop-color: var(--spaceship-glow);
+  stop-opacity: 0;
+}
+
+.spaceship-hull-stop-light {
+  stop-color: var(--spaceship-hull);
+}
+
+.spaceship-hull-stop-shade {
+  stop-color: var(--spaceship-hull-shade);
+}
+
+
+
+
+
+.space-star {
+  fill: var(--star);
+  opacity: var(--star-opacity, 0.8);
+  animation: space-twinkle var(--star-duration, 4s) ease-in-out infinite;
+  animation-delay: var(--star-delay, 0s);
+}
+
+
+
+
+.earth-halo-stop-1 {
+  stop-color: var(--earth-halo);
+  stop-opacity: 0;
+}
+
+.earth-halo-stop-2 {
+  stop-color: var(--earth-halo);
+  stop-opacity: var(--earth-halo-opacity);
+}
+
+.earth-halo-stop-3 {
+  stop-color: var(--earth-halo);
+  stop-opacity: 0;
+}
+
+.earth-ocean-stop-1 {
+  stop-color: var(--earth-ocean-light);
+}
+
+.earth-ocean-stop-2 {
+  stop-color: var(--earth-ocean-mid);
+}
+
+.earth-ocean-stop-3 {
+  stop-color: var(--earth-ocean-dark);
+}
+
+.earth-shade-stop-highlight {
+  stop-color: var(--earth-highlight);
+  stop-opacity: var(--earth-highlight-opacity);
+}
+
+.earth-shade-stop-fade {
+  stop-color: var(--earth-highlight);
+  stop-opacity: 0;
+}
+
+.earth-shade-stop-shadow {
+  stop-color: var(--earth-shadow);
+  stop-opacity: var(--earth-shadow-opacity);
+}
+
+.visor-stop-1 {
+  stop-color: var(--visor-1);
+}
+
+.visor-stop-2 {
+  stop-color: var(--visor-2);
+}
+
+.visor-stop-3 {
+  stop-color: var(--visor-3);
+}
+
+.suit-stop-1 {
+  stop-color: var(--suit);
+}
+
+.suit-stop-2 {
+  stop-color: var(--suit-shade);
+}
+
+.earth-ocean {
+  fill: url(#space-earth-ocean);
+}
+
+.earth-land-stop-light {
+  stop-color: var(--earth-land-light);
+}
+
+.earth-land-stop-dark {
+  stop-color: var(--earth-land-dark);
+}
+
+.earth-rim-stop-bright {
+  stop-color: var(--earth-rim-bright);
+}
+
+.earth-rim-stop-mid {
+  stop-color: var(--earth-rim-mid);
+}
+
+.earth-rim-stop-dim {
+  stop-color: var(--earth-rim-dim);
+}
+
+.earth-landmass {
+  fill: url(#space-earth-land);
+  stroke: var(--earth-land-line);
+  stroke-width: 1;
+  stroke-opacity: 0.55;
+  stroke-linejoin: round;
+}
+
+.earth-lake {
+  fill: var(--earth-lake);
+  opacity: 0.9;
+}
+
+.earth-ice {
+  fill: var(--earth-ice);
+}
+
+.earth-cloud-base {
+  fill: var(--earth-cloud);
+  opacity: var(--earth-cloud-base-opacity);
+}
+
+.earth-cloud-detail {
+  fill: var(--earth-cloud);
+  opacity: var(--earth-cloud-detail-opacity);
+}
+
+.earth-shade {
+  fill: url(#space-earth-shade);
+}
+
+.earth-colombia-glow {
+  fill: none;
+  stroke: var(--earth-colombia);
+  stroke-width: 7;
+  stroke-linejoin: round;
+  opacity: 0.22;
+}
+
+.earth-colombia {
+  fill: var(--earth-colombia);
+  fill-opacity: 0.18;
+  stroke: var(--earth-colombia);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.earth-rim {
+  fill: none;
+  stroke: url(#space-earth-rim);
+  stroke-width: 2.5;
+  stroke-opacity: 0.65;
+}
+
+.earth-cloud-layer {
+  transform-origin: 0 0;
+  will-change: transform;
+  filter: blur(2px);
+  animation: space-earth-spin 130s linear infinite;
+}
+
+.earth-halo {
+  animation: space-earth-halo 9s ease-in-out infinite;
+}
+
+.detail-blue {
+  fill: var(--detail-blue);
+}
+
+.detail-red {
+  fill: var(--detail-red);
+}
+
+// ---------------------------------------------------------------------------
+// Satellite
+// ---------------------------------------------------------------------------
+
+.satellite-float {
+  transform-origin: 0 0;
+  animation: space-satellite-float 14s ease-in-out infinite;
+}
+
+.satellite-panel {
+  fill: url(#space-satellite-panel);
+  stroke: var(--satellite-panel-line);
+  stroke-width: 1.4;
+}
+
+.satellite-panel-cell {
+  fill: none;
+  stroke: var(--satellite-panel-line);
+  stroke-width: 1;
+  stroke-opacity: 0.45;
+}
+
+.satellite-panel-glint {
+  fill: var(--satellite-panel-line);
+  opacity: 0.16;
+  animation: space-satellite-glint 7s ease-in-out infinite;
+}
+
+.satellite-strut,
+.satellite-mast {
+  fill: none;
+  stroke: var(--satellite-bus-line);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+.satellite-dish-bowl {
+  fill: var(--satellite-bus);
+  stroke: var(--satellite-bus-line);
+  stroke-width: 1.4;
+}
+
+.satellite-dish-rim {
+  fill: none;
+  stroke: var(--satellite-bus-line);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+
+.satellite-antenna-tip {
+  fill: var(--satellite-light);
+  stroke: var(--satellite-panel-line);
+  stroke-width: 0.8;
+}
+
+.satellite-bus {
+  fill: var(--satellite-bus);
+  stroke: var(--satellite-bus-line);
+  stroke-width: 1.5;
+}
+
+.satellite-bus-shade {
+  fill: var(--satellite-bus-shade);
+  opacity: 0.7;
+}
+
+.satellite-gold {
+  fill: var(--satellite-gold);
+}
+
+.satellite-window {
+  fill: var(--satellite-panel-deep);
+  stroke: var(--satellite-panel-line);
+  stroke-width: 1;
+}
+
+.satellite-lens {
+  fill: var(--satellite-panel-light);
+  stroke: var(--satellite-panel-line);
+  stroke-width: 1;
+}
+
+.satellite-seam {
+  fill: none;
+  stroke: var(--satellite-bus-line);
+  stroke-width: 1;
+  stroke-opacity: 0.65;
+}
+
+.satellite-light {
+  fill: var(--satellite-light);
+  animation: space-satellite-light 3.2s ease-in-out infinite;
+}
+
+.satellite-vent {
+  fill: var(--satellite-bus-shade);
+  stroke: var(--satellite-bus-line);
+  stroke-width: 0.8;
+}
+
+// ---------------------------------------------------------------------------
+// Spaceship
+// ---------------------------------------------------------------------------
+
+.spaceship-float {
+  transform-origin: 0 0;
+  animation: space-spaceship-float 11s ease-in-out infinite;
+}
+
+.spaceship-hull {
+  fill: url(#space-spaceship-hull);
+  stroke: var(--spaceship-line);
+  stroke-width: 1.4;
+}
+
+.spaceship-hull-shade {
+  fill: var(--spaceship-hull-shade);
+  opacity: 0.7;
+}
+
+.spaceship-nose {
+  fill: var(--spaceship-blue);
+}
+
+.spaceship-band {
+  fill: var(--spaceship-gold);
+}
+
+.spaceship-fin {
+  fill: var(--spaceship-blue);
+  stroke: var(--spaceship-line);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.spaceship-window {
+  fill: var(--spaceship-blue-deep);
+  stroke: var(--spaceship-line);
+  stroke-width: 1.2;
+}
+
+.spaceship-window-inner {
+  fill: var(--spaceship-glass);
+  opacity: 0.55;
+}
+
+.spaceship-window-glint {
+  fill: none;
+  stroke: var(--spaceship-hull);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.spaceship-seam {
+  fill: none;
+  stroke: var(--spaceship-line);
+  stroke-width: 1;
+  stroke-opacity: 0.6;
+}
+
+.spaceship-nozzle {
+  fill: var(--spaceship-hull-shade);
+  stroke: var(--spaceship-line);
+  stroke-width: 1;
+}
+
+.spaceship-light {
+  fill: var(--spaceship-flame-core);
+  animation: space-spaceship-light 2.8s ease-in-out infinite;
+}
+
+.spaceship-flame {
+  fill: var(--spaceship-flame);
+  animation: space-spaceship-flame 1.3s ease-in-out infinite;
+}
+
+.spaceship-flame-core {
+  fill: var(--spaceship-flame-core);
+  animation: space-spaceship-flame-core 0.9s ease-in-out infinite;
+}
+
+.spaceship-particle {
+  fill: var(--spaceship-flame);
+  opacity: 0.75;
+  animation: space-spaceship-particle 2.4s ease-in-out infinite;
+}
+
+.spaceship-particle--small {
+  animation-delay: -0.9s;
+}
+
+// ---------------------------------------------------------------------------
+// Astronaut
+// ---------------------------------------------------------------------------
+
+.astronaut-tether {
+  fill: none;
+  stroke: var(--tether);
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  opacity: 0.5;
+  transform-origin: -42px 56px;
+  animation: space-tether-sway 13s ease-in-out infinite;
+}
+
+.astronaut-tether-ring {
+  fill: var(--pack-light);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.65;
+}
+
+.astronaut-pack {
+  fill: var(--pack);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+}
+
+.astronaut-pack-top {
+  fill: var(--pack-light);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.35;
+}
+
+.astronaut-pack-vent {
+  fill: var(--suit-line);
+  opacity: 0.45;
+}
+
+.astronaut-torso,
+.astronaut-helmet,
+.astronaut-pelvis {
+  fill: url(#space-suit);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.6;
+}
+
+.astronaut-torso-shade {
+  fill: var(--suit-shade);
+  opacity: 0.4;
+}
+
+.astronaut-torso-shadow {
+  fill: var(--suit-shade);
+  opacity: 0.4;
+}
+
+.astronaut-harness {
+  fill: none;
+  stroke: var(--suit-shade);
+  stroke-width: 7;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.astronaut-helmet-outline {
+  fill: none;
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.55;
+}
+
+.astronaut-limb {
+  fill: none;
+  stroke: url(#space-suit);
+  stroke-width: 30;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.astronaut-limb--thigh {
+  stroke-width: 44;
+}
+
+.astronaut-limb--calf {
+  stroke-width: 36;
+}
+
+.astronaut-limb--upper {
+  stroke-width: 32;
+}
+
+.astronaut-limb--fore {
+  stroke-width: 28;
+}
+
+.astronaut-cuff {
+  fill: var(--suit-shade);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.45;
+}
+
+.astronaut-leg-stripe {
+  fill: none;
+  stroke: var(--detail-red);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.astronaut-crease,
+.astronaut-seam {
+  fill: none;
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-opacity: 0.35;
+}
+
+.astronaut-boot {
+  fill: var(--boot);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.4;
+}
+
+.astronaut-boot-toe {
+  fill: var(--suit-line);
+  stroke: var(--suit-line);
+  stroke-width: 1.5;
+  stroke-opacity: 0.35;
+  opacity: 0.35;
+}
+
+.astronaut-boot-sole {
+  fill: var(--boot-sole);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.35;
+}
+
+.astronaut-boot-tread {
+  fill: none;
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-opacity: 0.5;
+}
+
+.astronaut-ring {
+  fill: var(--suit-shade);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.4;
+}
+
+.astronaut-chest {
+  fill: var(--pack-light);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.45;
+}
+
+.astronaut-chest-panel {
+  fill: var(--pack);
+  stroke: var(--suit-line);
+  stroke-width: 1.5;
+  stroke-opacity: 0.3;
+}
+
+.astronaut-chest-label {
+  fill: var(--detail-dark);
+  opacity: 0.65;
+}
+
+.astronaut-gauge {
+  fill: var(--pack-light);
+  stroke: var(--detail-dark);
+  stroke-width: 2;
+  opacity: 0.75;
+}
+
+.astronaut-hose {
+  fill: none;
+  stroke: var(--hose);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.astronaut-glove {
+  fill: var(--glove);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.4;
+}
+
+.astronaut-glove-thumb {
+  fill: var(--glove);
+  stroke: var(--suit-line);
+  stroke-width: 2;
+  stroke-opacity: 0.4;
+}
+
+.astronaut-glove-shade {
+  fill: var(--glove-shade);
+  opacity: 0.65;
+}
+
+.astronaut-helmet-stripe {
+  fill: var(--detail-red);
+  opacity: 0.9;
+}
+
+.astronaut-helmet-shade {
+  fill: var(--suit-shade);
+  opacity: 0.45;
+}
+
+.astronaut-visor-frame {
+  fill: none;
+  stroke: var(--visor-frame);
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+
+.astronaut-visor {
+  fill: url(#space-visor);
+  stroke: var(--visor-edge);
+  stroke-width: 2;
+}
+
+.visor-shine {
+  fill: var(--earth-highlight);
+  opacity: 0.85;
+}
+
+.visor-earth {
+  fill: var(--detail-blue);
+  opacity: 0.75;
+}
+
+.visor-glint {
+  fill: var(--earth-highlight);
+  opacity: 0.18;
+}
+
+.flag-base {
+  fill: var(--pack-light);
+  stroke: var(--suit-line);
+  stroke-width: 1.5;
+  stroke-opacity: 0.5;
+}
+
+.flag-red {
+  fill: var(--flag-red);
+}
+
+.flag-yellow {
+  fill: var(--flag-yellow);
+}
+
+.flag-blue {
+  fill: var(--flag-blue);
+}
+
+.astronaut-mission-patch {
+  .patch-base {
+    fill: var(--flag-yellow);
+    stroke: var(--suit-line);
+    stroke-width: 1.5;
+    stroke-opacity: 0.5;
+  }
+
+  .patch-inner {
+    fill: var(--flag-blue);
+  }
+
+  .patch-star {
+    fill: var(--earth-highlight);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Motion
+// ---------------------------------------------------------------------------
+
+.astronaut-bob {
+  animation: space-astronaut-bob 10s ease-in-out infinite;
+}
+
+.astronaut-sway {
+  transform-origin: 0 0;
+  animation: space-astronaut-sway 15s ease-in-out infinite;
+}
+
+.astronaut-arm {
+  animation: space-arm-sway 9s ease-in-out infinite;
+}
+
+.astronaut-leg {
+  animation: space-leg-sway 12s ease-in-out infinite;
+}
+
+.astronaut-leg--left {
+  transform-origin: -24px 76px;
+}
+
+.astronaut-leg--right {
+  transform-origin: 24px 76px;
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+.astronaut-arm--left {
+  transform-origin: -52px -72px;
+}
+
+.astronaut-arm--right {
+  transform-origin: 52px -72px;
+  animation-duration: 11s;
+  animation-direction: reverse;
+}
+
+.space-earth-shift {
+  transform-origin: 0 0;
+}
+
+// Keep the globe below the fixed header on desktop home pages.
+@media (min-width: 769px) {
+  .space-background--home .space-earth {
+    transform: translate(1060px, 300px) scale(0.8);
+    transform-origin: 0 0;
+  }
+}
+
+// Large tall desktop windows zoom the backdrop. In that layout, place the
+// astronaut in the empty left gap between the hero and the service cards.
+// The spaceship anchor uses the inverse of this transform.
+// @media (min-width: 1700px) and (min-height: 1240px) and (max-height: 1300px) and (min-aspect-ratio: 27/20) and (max-aspect-ratio: 3/2) {
+//   .space-astronaut {
+//     transform: translate(404px, 511px) rotate(18deg) scale(0.42);
+//     transform-origin: 0 0;
+//   }
+// }
+
+// On large landscape screens the home hero leaves an empty area on the left.
+// Keep the astronaut at one stable position through resizes while letting its
+// horizontal offset grow smoothly until it reaches the service cards.
+// @media (min-width: 1700px) and (min-aspect-ratio: 5/4) {
+//   .space-background--home .space-astronaut {
+//     transform: translate(clamp(0px, calc(21.5vw - 0px), 320px), 560px) rotate(18deg) scale(0.52);
+//     transform-origin: 0 0;
+//   }
+// }
+
+// On portrait screens the vector scene is cropped from both sides, so keep
+// the Earth and the astronaut in view instead of losing them off-frame.
+@media (max-width: 768px) {
+  .space-earth-shift {
+    transform: translateX(-140px);
+  }
+
+  .space-astronaut {
+    transform: translate(620px, 760px) rotate(18deg) scale(0.4);
+    transform-origin: 0 0;
+  }
+
+  .space-background {
+    --space-overlay:
+      var(--space-sunlight),
+      linear-gradient(
+      180deg,
+      rgba(2, 5, 13, 0.8) 0%,
+      rgba(2, 5, 13, 0.66) 45%,
+      rgba(2, 5, 13, 0.84) 100%
+    );
+  }
+
+  :root[data-color-scheme='light'] .space-background {
+    --space-overlay:
+      var(--space-sunlight),
+      linear-gradient(
+        180deg,
+        rgba(255, 253, 247, 0.46) 0%,
+        rgba(255, 253, 247, 0.24) 45%,
+        rgba(255, 253, 247, 0.56) 100%
+      );
+  }
+}
+
+// /diseno-grafico has a lot of copy over the right side of the scene. Pull the
+// Earth up and back into the top-right corner, and quiet the secondary props
+// around the hero.
+.space-background--grafico {
+  .space-earth-shift {
+    transform: translate(643px, -26px) scale(0.62);
+    transform-origin: 0 0;
+  }
+
+  .space-astronaut {
+    opacity: 0.55;
+  }
+
+  .space-satellite {
+    transform: translate(1250px, 470px) rotate(-18deg) scale(0.7);
+    transform-origin: 0 0;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .space-background--grafico .space-earth-shift {
+    transform: translate(443px, -16px) scale(0.62);
+  }
+}
+
+@media (max-width: 768px) {
+  .space-background--grafico .space-earth-shift {
+    transform: translate(273px, -6px) scale(0.62);
+  }
+}
+
+@media (min-width: 1700px) and (min-height: 1200px) and (max-aspect-ratio: 3/2) {
+  .space-background--grafico .space-earth-shift {
+    transform: translate(589px, 369px) scale(0.62);
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1699px) {
+  .space-background--home .space-astronaut {
+    transform: translate(500px, 550px) rotate(18deg) scale(0.52);
+    transform-origin: 0 0;
+  }
+
+  .space-background--home .space-satellite {
+    transform: translate(1180px, 508px) rotate(-18deg);
+    transform-origin: 0 0;
+  }
+}
+
+
+// On mobile the home hero is the whole first screen, so keep the globe farther
+// back and center the astronaut behind the copy.
+@media (max-width: 768px) {
+  .space-background--home {
+    .space-earth-shift {
+      transform: translate(280px, 30px) scale(0.7);
+    }
+
+    .space-astronaut {
+      transform: translate(610px, 540px) rotate(18deg) scale(0.5);
+      transform-origin: 0 0;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .space-background--diseno-web {
+    .space-earth {
+      transform: translate(1160px, 300px) scale(0.8);
+      transform-origin: 0 0;
+    }
+  }
+}
+
+// Page-specific backdrop overrides for /diseno-web.
+@media (min-width: 769px) {
+  .space-background--diseno-web {
+    .space-earth {
+      transform: translate(1060px, 390px) scale(0.8);
+      transform-origin: 0 0;
+    }
+
+    .space-astronaut {
+      transform: translate(360px, 550px) rotate(18deg) scale(0.52);
+      transform-origin: 0 0;
+    }
+
+    .space-satellite {
+      transform: translate(1290px, 508px) rotate(-18deg);
+      transform-origin: 0 0;
+    }
+  }
+}
+
+
+@keyframes space-satellite-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(6px, -9px) rotate(1.6deg);
+  }
+}
+
+@keyframes space-satellite-light {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes space-satellite-glint {
+  0%,
+  100% {
+    opacity: 0.12;
+  }
+
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes space-spaceship-float {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(-4px, -6px) rotate(-1.4deg);
+  }
+}
+
+@keyframes space-spaceship-light {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes space-spaceship-flame {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(2px);
+    opacity: 1;
+  }
+}
+
+@keyframes space-spaceship-flame-core {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.85;
+  }
+
+  50% {
+    transform: translateY(1px);
+    opacity: 1;
+  }
+}
+
+@keyframes space-spaceship-particle {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+
+  50% {
+    transform: translateY(3px);
+    opacity: 0.85;
+  }
+}
+
+@keyframes space-twinkle {
+  0%,
+  100% {
+    opacity: calc(var(--star-opacity, 0.8) * 0.35);
+  }
+
+  50% {
+    opacity: var(--star-opacity, 0.8);
+  }
+}
+
+
+@keyframes space-earth-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes space-earth-halo {
+  0%,
+  100% {
+    opacity: 0.75;
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes space-astronaut-bob {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  50% {
+    transform: translate(8px, -18px);
+  }
+}
+
+@keyframes space-astronaut-sway {
+  0%,
+  100% {
+    transform: rotate(-2.4deg);
+  }
+
+  50% {
+    transform: rotate(2.4deg);
+  }
+}
+
+@keyframes space-arm-sway {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+
+  50% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes space-tether-sway {
+  0%,
+  100% {
+    transform: rotate(-1.8deg);
+  }
+
+  50% {
+    transform: rotate(1.8deg);
+  }
+}
+
+@keyframes space-leg-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .space-scene * {
+    animation: none !important;
+  }
+}

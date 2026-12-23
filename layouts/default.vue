@@ -1,6 +1,17 @@
 <script setup lang="ts">
+import './default.scss'
 import Header from '~/components/organisms/header/index.vue'
 import Footer from '~/components/organisms/footer/index.vue'
+import SpaceBackground from '~/components/organisms/space-background/index.vue'
+
+const route = useRoute()
+const normalizedPath = computed(() => route.path.replace(/\/+$/, '') || '/')
+const isGrafico = computed(() => normalizedPath.value === '/diseno-grafico')
+const isDisenoWeb = computed(() => normalizedPath.value === '/diseno-web')
+const isHome = computed(() => normalizedPath.value === '/')
+const isShortContactPage = computed(() => (
+  normalizedPath.value === '/contacto' || normalizedPath.value === '/sugerencias'
+))
 
 onMounted(() => {
   if (typeof window !== 'undefined') {
@@ -48,7 +59,9 @@ useSchemaOrg([
 <template>
   <div>
     <Header />
-    <main>
+    <main class="layout-main" :class="{ 'layout-main--contact-form': isShortContactPage }">
+      <!-- Shared animated backdrop; stays fixed while the page scrolls. -->
+      <SpaceBackground :class="{ 'space-background--grafico': isGrafico, 'space-background--diseno-web': isDisenoWeb, 'space-background--home': isHome, 'space-background--contact-form': isShortContactPage }" />
       <NuxtPage />
     </main>
     <Footer />

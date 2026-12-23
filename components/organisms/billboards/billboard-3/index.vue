@@ -1,8 +1,6 @@
 <script lang="ts" setup>
 import './billboard-3.scss'
 
-import AnimatedColorfulText from '~/components/atoms/animated-colorful-text/index.vue'
-
 </script>
 
 <template>
@@ -19,12 +17,10 @@ import AnimatedColorfulText from '~/components/atoms/animated-colorful-text/inde
     />
 
     <div class="details">
-      <h1 class="title">Desbloquea tu Identidad
-        <AnimatedColorfulText>Visual</AnimatedColorfulText>
-      </h1>
+      <h1 class="title">Diseño Gráfico Profesional</h1>
 
       <p>
-        Ofrecemos un servicio de diseño gráfico de alta calidad a precios competitivos, lo que nos permite apoyar o integrarnos como parte de su equipo de marketing.
+        Creamos y renovamos identidades visuales, piezas publicitarias y material gráfico para que tu marca comunique con claridad y se vea profesional en todos sus canales.
       </p>
     </div>
 

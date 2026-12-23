@@ -1,0 +1,18 @@
+// The animated backdrop rendered by SpaceBackground is a sticky layer inside
+// <main>. Keep <main> out of the stacking order so the backdrop paints behind
+// normal-flow siblings such as the footer, and reserve room for the backdrop
+// on short pages.
+main.layout-main {
+  isolation: auto;
+  min-height: 100vh;
+}
+
+// The short contact pages let the top of the footer peek into the first
+// viewport while keeping enough room for the form and the lower-right Earth.
+main.layout-main--contact-form {
+  min-height: calc(100vh - 96px);
+}
+
+main.layout-main--contact-form + .footer-content {
+  margin-top: 0;
+}

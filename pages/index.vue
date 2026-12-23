@@ -58,7 +58,9 @@ const serviceCards = [
     title="Nuestros Planes"
     description="Agencia Colombiana de marketing ofrece soluciones efectivas y personalizadas a empresas de cualquier tamaño." />
 
-  <ServiceCards :data="serviceCards" />
+  <div class="home-service-cards">
+    <ServiceCards :data="serviceCards" />
+  </div>
 
   <BrandDescription />
 

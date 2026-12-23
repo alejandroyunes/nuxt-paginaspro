@@ -2,7 +2,6 @@
 import './billboard-1.scss'
 import ButtonsGlowOn from '~/components/atoms/buttons/glow-on/index.vue'
 import ModalPromo from '~/components/organisms/modals/contact-promo/index.vue'
-import SvgsBillboard from '~/components/icons/web-dev.vue'
 
 const isModalOpen = ref(false)
 
@@ -42,14 +41,11 @@ const toggleModal = () => {
           <span aria-hidden="true">→</span>
         </NuxtLink>
       </div>
-    </div>
 
-    <div class="visual">
-      <div class="visual-badge">
+      <p class="price-note">
         <strong>Desde $599.000</strong>
         <span>Inversión única</span>
-      </div>
-      <SvgsBillboard aria-label="Diseño web profesional y crecimiento digital"/>
+      </p>
     </div>
 
     <ModalPromo v-if="isModalOpen" :toggleModal="toggleModal"/>

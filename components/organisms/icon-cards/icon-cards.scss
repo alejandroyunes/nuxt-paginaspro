@@ -14,7 +14,9 @@
     text-align: center;
     color: var(--heading);
     flex-direction: column;
-    background-color: transparent;
+    background-color: color-mix(in srgb, var(--background) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in srgb, var(--heading) 14%, transparent);
     position: relative;
     box-shadow: var(--shadow-card);
     border-radius: .4rem;

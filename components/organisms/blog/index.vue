@@ -18,7 +18,7 @@ const { data } = defineProps<Props>()
 
 <template>
   <section class="blog-list">
-    <div class="card" v-for="post in data" :key="post.id">
+    <article class="card" v-for="post in data" :key="post.id">
       <NuxtLink class="card-link" :to="`/blog/${post.url}/${post.id}`">
         <div class="image">
           <NuxtPicture
@@ -30,9 +30,11 @@ const { data } = defineProps<Props>()
           />
         </div>
 
-        <h2 class="title">{{ post.title }}</h2>
-        <p class="description">{{ post.description }}</p>
+        <div class="content">
+          <h2 class="title">{{ post.title }}</h2>
+          <p class="description">{{ post.description }}</p>
+        </div>
       </NuxtLink>
-    </div>
+    </article>
   </section>
 </template>

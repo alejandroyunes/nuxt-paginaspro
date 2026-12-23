@@ -1,11 +1,21 @@
 .contact-form {
   width: 100%;
   margin-top: 40px;
+
+  // Keep the card outline and add a translucent surface so the copy and
+  // fields stay readable over the animated backdrop in both themes.
+  .contact-form-inner,
+  .contact-form-info {
+    background-color: color-mix(in srgb, var(--background) 88%, transparent);
+    backdrop-filter: blur(14px);
+    border: 1px solid color-mix(in srgb, var(--heading) 14%, transparent);
+    border-radius: .4rem;
+    box-shadow: var(--shadow-card);
+  }
   
   .contact-form-inner {
     margin: 0 auto;
     padding: 40px 24px 30px;
-    box-shadow: var(--shadow-card);
     max-width: var(--tablet-width);
 
     .formkit-form .formkit-actions {
@@ -162,7 +172,6 @@
     margin: 0 auto;
     max-width: var(--tablet-width);
     padding: 40px 24px 30px;
-    box-shadow: var(--shadow-card);
     
     .contact-form-title {
       font-size: 1.5rem;

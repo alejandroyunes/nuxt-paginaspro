@@ -10,7 +10,9 @@ const isGrafico = computed(() => normalizedPath.value === '/diseno-grafico')
 const isDisenoWeb = computed(() => normalizedPath.value === '/diseno-web')
 const isHome = computed(() => normalizedPath.value === '/')
 const isShortContactPage = computed(() => (
-  normalizedPath.value === '/contacto' || normalizedPath.value === '/sugerencias'
+  normalizedPath.value === '/contacto'
+  || normalizedPath.value === '/sugerencias'
+  || normalizedPath.value === '/contacta-con-soporte'
 ))
 
 onMounted(() => {

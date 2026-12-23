@@ -9,7 +9,8 @@ const MOBILE_EARTH_VISIBLE = 130
 /**
  * Moves the shared Earth below the contact form while keeping the satellite
  * where it was. On mobile it prioritizes keeping the Earth visible above the
- * footer. Used by the short contact pages (/sugerencias and /contacto).
+ * footer. Used by the short contact pages (/sugerencias, /contacto and
+ * /contacta-con-soporte).
  */
 export const useLoweredContactEarth = () => {
   let stopPlacement: (() => void) | undefined

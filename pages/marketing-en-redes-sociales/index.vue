@@ -211,6 +211,7 @@ const servicesCards1 = [
   <ServicesCards1
     :data="servicesCards1"
     service="marketing"
+    sectionLabel="Planes de marketing en redes sociales"
   />
 
 </template>

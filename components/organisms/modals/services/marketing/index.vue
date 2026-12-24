@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import './services-modal.scss'
-import { nextTick, onBeforeUnmount, onMounted, ref } from 'vue'
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { reset } from '@formkit/core'
 import { AxiosError } from 'axios'
 import Loading from '~/components/atoms/loading/loading-icon/index.vue'
@@ -32,11 +32,46 @@ type ServicesFormModel = {
 }
 
 const { toggleModal, serviceItem, service } = defineProps<ServicesMarketingProps>()
+const modalElement = ref<HTMLElement | null>(null)
 const closeButton = ref<HTMLButtonElement | null>(null)
+
+const getFocusableElements = () => {
+  if (!modalElement.value) return []
+
+  return Array.from(
+    modalElement.value.querySelectorAll<HTMLElement>(
+      'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    ),
+  ).filter((element) => element.offsetParent !== null)
+}
 
 const handleKeydown = (event: KeyboardEvent) => {
   if (event.key === 'Escape') {
     toggleModal()
+    return
+  }
+
+  if (event.key !== 'Tab') return
+
+  const focusableElements = getFocusableElements()
+  if (!focusableElements.length) return
+
+  const firstElement = focusableElements[0]
+  const lastElement = focusableElements[focusableElements.length - 1]
+  const activeElement = document.activeElement
+
+  if (!modalElement.value?.contains(activeElement)) {
+    event.preventDefault()
+    firstElement.focus()
+    return
+  }
+
+  if (event.shiftKey && activeElement === firstElement) {
+    event.preventDefault()
+    lastElement.focus()
+  } else if (!event.shiftKey && activeElement === lastElement) {
+    event.preventDefault()
+    firstElement.focus()
   }
 }
 
@@ -50,6 +85,13 @@ onMounted(async () => {
 onBeforeUnmount(() => {
   document.body.style.overflow = ''
   window.removeEventListener('keydown', handleKeydown)
+})
+
+watch(isConfirmInfoVisible, async (isVisible) => {
+  if (!isVisible) return
+
+  await nextTick()
+  closeButton.value?.focus()
 })
 
 const submitHandler = async (form: ServicesFormModel ) => {
@@ -92,7 +134,14 @@ const submitHandler = async (form: ServicesFormModel ) => {
 </script>
 
 <template>
-  <section class="services-modal" role="dialog" aria-modal="true" aria-labelledby="services-modal-title" @click.self="toggleModal">
+  <section
+    ref="modalElement"
+    class="services-modal"
+    role="dialog"
+    aria-modal="true"
+    :aria-label="`Solicitar servicio: ${serviceItem}`"
+    @click.self="toggleModal"
+  >
     <div class="services-modal-inner">
       
       <button

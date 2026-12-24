@@ -62,68 +62,93 @@ const iconCards = [
   },
 ]
 
+type SeoFeature = {
+  text: string
+  star?: boolean
+}
+
+const seoFeatures = (speed: string, pages: string, keywords: string): SeoFeature[] => [
+  { text: 'Optimización de contenido' },
+  { text: 'Optimización de etiquetas y descripciones' },
+  { text: 'Creación de enlaces y site map' },
+  { text: 'Análisis de competencia' },
+  { text: `Optimización de velocidad de página (${speed})` },
+  { text: `Páginas a optimizar: ${pages}`, star: true },
+  { text: `Palabras clave incluidas: ${keywords}`, star: true },
+  { text: 'Monitoreo y reportes mensuales' },
+  { text: 'SEO Técnico Avanzado' },
+  { text: 'Implementación de Schema Markup' },
+  { text: 'Estrategia de contenidos' },
+]
+
 const serviceCards = [
   {
     title: 'Esencial',
     price: '$599.999',
     icon: DevelopSvg,
     iconAlt: 'Paquete SEO Esencial - Optimización de Motores de Búsqueda para pequeñas empresas',
-    features: [
-      { text: 'Optimización de contenido' },
-      { text: 'Optimización de etiquetas y descripciones' },
-      { text: 'Creación de enlaces y site map' },
-      { text: 'Análisis de competencia' },
-      { text: 'Optimización de velocidad de página (básica)' },
-      { text: 'Páginas a optimizar: 1-5', star: true },
-      { text: 'Palabras clave incluidas: 1-10', star: true },
-      { text: 'Monitoreo y reportes mensuales' },
-      { text: 'SEO Técnico Avanzado' },
-      { text: 'Implementación de Schema Markup' },
-      { text: 'Estrategia de contenidos' },
-    ],
-    cta: 'Solicitar'
+    features: seoFeatures('básica', '1-5', '1-10'),
+    cta: 'Solicitar plan Esencial'
   },
   {
     title: 'Pro',
     price: '$1.199.999',
     icon: ProSvg,
     iconAlt: 'Paquete SEO Pro - Optimización avanzada de Motores de Búsqueda para medianas empresas',
-    features: [
-      { text: 'Optimización de contenido' },
-      { text: 'Optimización de etiquetas y descripciones' },
-      { text: 'Creación de enlaces y site map' },
-      { text: 'Análisis de competencia' },
-      { text: 'Optimización de velocidad de página (básica)' },
-      { text: 'Páginas a optimizar: 1-15', star: true },
-      { text: 'Palabras clave incluidas: 21-40', star: true },
-      { text: 'Monitoreo y reportes mensuales' },
-      { text: 'SEO Técnico Avanzado' },
-      { text: 'Implementación de Schema Markup' },
-      { text: 'Estrategia de contenidos' },
-    ],
-    cta: 'Solicitar'
+    features: seoFeatures('básica', '1-15', '21-40'),
+    cta: 'Solicitar plan Pro',
+    badge: 'Recomendado',
+    featured: true
   },
   {
     title: 'Premium',
     price: '$1.999.999',
     icon: PremiumSvg,
     iconAlt: 'Paquete SEO Premium - Estrategia integral de Optimización de Motores de Búsqueda para grandes empresas',
-    features: [
-    { text: 'Optimización de contenido' },
-      { text: 'Optimización de etiquetas y descripciones' },
-      { text: 'Creación de enlaces y site map' },
-      { text: 'Análisis de competencia' },
-      { text: 'Optimización de velocidad de página (avanzada)' },
-      { text: 'Páginas a optimizar: 1-20', star: true },
-      { text: 'Palabras clave incluidas: 41-60', star: true },
-      { text: 'Monitoreo y reportes mensuales' },
-      { text: 'SEO Técnico Avanzado' },
-      { text: 'Implementación de Schema Markup' },
-      { text: 'Estrategia de contenidos' },
-    ],
-    cta: 'Solicitar'
+    features: seoFeatures('avanzada', '1-20', '41-60'),
+    cta: 'Solicitar plan Premium'
   }
 ];
+
+const seoPageUrl = 'https://paginaspro.co/marketing-en-motores-de-busqueda'
+
+useHead({
+  script: [
+    {
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'Service',
+        name: 'Marketing en motores de búsqueda (SEO)',
+        serviceType: 'Optimización para motores de búsqueda (SEO)',
+        url: seoPageUrl,
+        provider: {
+          '@type': 'Organization',
+          name: 'Paginas Profesionales',
+          url: 'https://paginaspro.co',
+        },
+        areaServed: {
+          '@type': 'Country',
+          name: 'Colombia',
+        },
+        hasOfferCatalog: {
+          '@type': 'OfferCatalog',
+          name: 'Planes de SEO',
+          itemListElement: serviceCards.map((plan) => ({
+            '@type': 'Offer',
+            name: `Plan SEO ${plan.title}`,
+            price: Number(plan.price.replace(/\D/g, '')),
+            priceCurrency: 'COP',
+            itemOffered: {
+              '@type': 'Service',
+              name: `Plan SEO ${plan.title}`,
+            },
+          })),
+        },
+      }),
+    },
+  ],
+})
 
 </script>
 
@@ -158,6 +183,7 @@ const serviceCards = [
   <ServiceCards
     :data="serviceCards"
     service="seo"
+    sectionLabel="Planes de SEO"
   />
 
   <SubTitle

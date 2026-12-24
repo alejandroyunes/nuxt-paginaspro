@@ -5,7 +5,7 @@ type ButtonProps = {
   text: string
   link?: string
   externalLink?: string
-  onClick?: () => void
+  onClick?: (event: MouseEvent) => void
   disabled?: boolean
 }
 
@@ -13,7 +13,7 @@ const router = useRouter()
 
 const { text, link, externalLink, onClick, disabled } = defineProps<ButtonProps>()
 
-const handleClick = () => {
+const handleClick = (event: MouseEvent) => {
   if (link && !disabled) {
     router.push(link)
   }
@@ -23,7 +23,7 @@ const handleClick = () => {
   }
 
   if (onClick && !disabled) {
-    onClick()
+    onClick(event)
   }
 }
 </script>

@@ -1,50 +1,85 @@
 <script setup lang="ts">
 import './service-cards-1.scss'
-import { useRoute } from 'vue-router'
+import { defineAsyncComponent, nextTick, ref, type Component } from 'vue'
 import Button from '~/components/atoms/buttons/fill/index.vue'
 import LightningSvg from '~/components/icons/LightningSvg.vue'
-import ModalServices from '~/components/organisms/modals/services/marketing/index.vue'
+
+const ModalServices = defineAsyncComponent(
+  () => import('~/components/organisms/modals/services/marketing/index.vue'),
+)
+
+type ServiceCardTheme = 'red' | 'green' | 'blue'
+
+type ServiceCard = {
+  title: string
+  price: string
+  icon: Component
+  iconAlt: string
+  features: {
+    text: string
+    star?: boolean
+  }[]
+  cta: string
+  theme?: ServiceCardTheme
+  badge?: string
+  featured?: boolean
+}
 
 type ServicesMarketingProps = {
-  data: {
-    title: string
-    price: string
-    icon: Component
-    iconAlt: string
-    features: {
-      text: string
-      star?: boolean
-    }[]
-    cta: string
-  }[]
+  data: ServiceCard[]
   service: string
+  sectionLabel?: string
 }
 
-export type Item = ServicesMarketingProps['data'][number]
+export type Item = ServiceCard
 
-const { data, service } = defineProps<ServicesMarketingProps>()
+const defaultThemes: ServiceCardTheme[] = ['red', 'green', 'blue']
 
-const isModalOpen = ref(false)
-const itemSelection = ref<string | null>(null)
+const props = withDefaults(defineProps<ServicesMarketingProps>(), {
+  sectionLabel: 'Planes de servicio',
+})
 
-const toggleModal = () => {
-  isModalOpen.value = !isModalOpen.value
+const { data, service, sectionLabel } = props
+
+const selectedItem = ref<Item | null>(null)
+const triggerElement = ref<HTMLElement | null>(null)
+
+const openModal = (item: Item, event: MouseEvent) => {
+  triggerElement.value = event.currentTarget as HTMLElement | null
+  selectedItem.value = item
 }
 
-const handleClick = (title: string) => {
-  toggleModal()
-  itemSelection.value = title
+const closeModal = async () => {
+  selectedItem.value = null
+  await nextTick()
+  triggerElement.value?.focus()
 }
 
+const themeFor = (item: Item, index: number) =>
+  item.theme ?? defaultThemes[index % defaultThemes.length] ?? 'red'
+
+const ctaLabel = (item: Item) =>
+  item.cta.toLowerCase().includes(item.title.toLowerCase())
+    ? item.cta
+    : `${item.cta} plan ${item.title}`
 </script>
 
 <template>
 
-  <section class="service-cards-1">
+  <section class="service-cards-1" :aria-label="sectionLabel">
 
-    <div class="item" v-for="(item, index) in data" :key="index">
+    <article
+      v-for="(item, index) in data"
+      :key="item.title"
+      class="card"
+      :class="[`theme-${themeFor(item, index)}`, { 'card--featured': item.featured }]"
+    >
 
-      <div class="heading">
+      <header class="heading">
+
+        <span v-if="item.badge" class="badge">
+          {{ item.badge }}
+        </span>
 
         <h3 class="title">
           {{ item.title }}
@@ -53,30 +88,49 @@ const handleClick = (title: string) => {
         <span class="subtitle">
           {{ item.price }}
         </span>
-      </div>
+      </header>
 
       <div class="details">
 
-        <Component class="image" :is="item.icon" :aria-label="item.iconAlt" />
+        <component
+          :is="item.icon"
+          class="image"
+          role="img"
+          :aria-label="item.iconAlt"
+        />
 
         <ul class="description">
-          
-          <li class="item" v-for="(feature, index) in item.features" :key="index">
-            <LightningSvg class="icon" v-if="feature.star"  :class="{ 'star': feature.star }" />
+
+          <li
+            v-for="feature in item.features"
+            :key="feature.text"
+            class="feature"
+          >
+            <LightningSvg
+              v-if="feature.star"
+              class="feature-star"
+              aria-hidden="true"
+            />
+            <span v-if="feature.star" class="sr-only">Destacado: </span>
             {{ feature.text }}
           </li>
         </ul>
 
       </div>
 
-      <Button class="cta" :text="item.cta" @click="handleClick(item.title)" />
+      <Button
+        class="cta"
+        :text="item.cta"
+        :aria-label="ctaLabel(item)"
+        @click="openModal(item, $event)"
+      />
 
-    </div>
+    </article>
 
-    <ModalServices 
-      v-if="isModalOpen && itemSelection" 
-      :toggleModal="toggleModal" 
-      :serviceItem="itemSelection"
+    <ModalServices
+      v-if="selectedItem"
+      :toggleModal="closeModal"
+      :serviceItem="selectedItem.title"
       :service="service"
     />
 

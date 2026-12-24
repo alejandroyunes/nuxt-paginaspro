@@ -1111,6 +1111,21 @@
   }
 }
 
+// /portafolio has centered copy over the hero and a lot of content, so pull the
+// Earth back into the top-right corner and make it read as a distant backdrop.
+@media (min-width: 769px) {
+  .space-background--portfolio .space-earth {
+    transform: translate(1200px, 130px) scale(0.64);
+    transform-origin: 0 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .space-background--portfolio .space-earth {
+    transform: translate(1160px, 220px) scale(0.6);
+    transform-origin: 0 0;
+  }
+}
 
 // On mobile the home hero is the whole first screen, so keep the globe farther
 // back and center the astronaut behind the copy.

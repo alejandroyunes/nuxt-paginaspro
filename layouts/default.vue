@@ -8,6 +8,7 @@ const route = useRoute()
 const normalizedPath = computed(() => route.path.replace(/\/+$/, '') || '/')
 const isGrafico = computed(() => normalizedPath.value === '/diseno-grafico')
 const isDisenoWeb = computed(() => normalizedPath.value === '/diseno-web')
+const isPortafolio = computed(() => normalizedPath.value === '/portafolio')
 const isHome = computed(() => normalizedPath.value === '/')
 const isShortContactPage = computed(() => (
   normalizedPath.value === '/contacto'
@@ -63,7 +64,7 @@ useSchemaOrg([
     <Header />
     <main class="layout-main" :class="{ 'layout-main--contact-form': isShortContactPage }">
       <!-- Shared animated backdrop; stays fixed while the page scrolls. -->
-      <SpaceBackground :class="{ 'space-background--grafico': isGrafico, 'space-background--diseno-web': isDisenoWeb, 'space-background--home': isHome, 'space-background--contact-form': isShortContactPage }" />
+      <SpaceBackground :class="{ 'space-background--grafico': isGrafico, 'space-background--diseno-web': isDisenoWeb, 'space-background--portfolio': isPortafolio, 'space-background--home': isHome, 'space-background--contact-form': isShortContactPage }" />
       <NuxtPage />
     </main>
     <Footer />
